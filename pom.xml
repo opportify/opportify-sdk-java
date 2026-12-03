@@ -4,13 +4,13 @@
     <groupId>ai.opportify</groupId>
     <artifactId>opportify-sdk-java</artifactId>
     <packaging>jar</packaging>
-    <name>opportify-sdk-java</name>
-    <version>0.6.1</version>
+    <name>Opportify SDK for Java</name>
+    <version>0.7.0</version>
     <url>https://github.com/opportify/opportify-sdk-java</url>
-    <description>OpenAPI Java</description>
+    <description>Official Opportify SDK for Java: Email Insights and IP Insights APIs for fraud prevention and security.</description>
     <scm>
-        <connection>scm:git:git@github.com:openapitools/openapi-generator.git</connection>
-        <developerConnection>scm:git:git@github.com:openapitools/openapi-generator.git</developerConnection>
+        <connection>scm:git:git://github.com/opportify/opportify-sdk-java.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/opportify/opportify-sdk-java.git</developerConnection>
         <url>https://github.com/opportify/opportify-sdk-java</url>
     </scm>
 
@@ -24,9 +24,9 @@
 
     <developers>
         <developer>
-            <name>OpenAPI-Generator Contributors</name>
-            <email>web@opportify.ai</email>
-            <organization>www.opportify.ai</organization>
+            <name>Opportify</name>
+            <email>support@opportify.ai</email>
+            <organization>Opportify</organization>
             <organizationUrl>https://www.opportify.ai</organizationUrl>
         </developer>
     </developers>

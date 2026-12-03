@@ -245,15 +245,30 @@ public class ApiClient {
     }
 
     /**
-     * Configure whether to verify certificate and hostname when making https requests.
-     * Default to true.
-     * NOTE: Do NOT set to false in production code, otherwise you would face multiple types of cryptographic attacks.
+     * Certificate and hostname verification is always on and cannot be turned off.
      *
-     * @param verifyingSsl True to verify TLS/SSL connection
+     * <p>This method is kept so existing code still compiles. Passing {@code true} is a no-op
+     * beyond re-applying the TLS settings. Passing {@code false} throws
+     * {@link UnsupportedOperationException}: turning off verification would expose API keys and
+     * response data to man-in-the-middle attacks. To trust a private or self-signed CA (for
+     * example behind a corporate proxy), use {@link #setSslCaCert(InputStream)} instead.</p>
+     *
+     * <p>Note: this is a deliberate change to the OpenAPI Generator output. Keep it when the
+     * client is regenerated.</p>
+     *
+     * @param verifyingSsl must be {@code true}
      * @return ApiClient
+     * @throws UnsupportedOperationException if {@code verifyingSsl} is {@code false}
+     * @deprecated TLS verification is always on. Use {@link #setSslCaCert(InputStream)} to trust a custom CA.
      */
+    @Deprecated
     public ApiClient setVerifyingSsl(boolean verifyingSsl) {
-        this.verifyingSsl = verifyingSsl;
+        if (!verifyingSsl) {
+            throw new UnsupportedOperationException(
+                "Disabling TLS certificate and hostname verification is not supported. "
+                    + "Use setSslCaCert(InputStream) to trust a private or self-signed CA instead.");
+        }
+        this.verifyingSsl = true;
         applySslSettings();
         return this;
     }
@@ -1491,58 +1506,35 @@ public class ApiClient {
 
     /**
      * Apply SSL related settings to httpClient according to the current values of
-     * verifyingSsl and sslCaCert.
+     * sslCaCert and keyManagers. Certificate and hostname verification is always on.
      */
     private void applySslSettings() {
         try {
             TrustManager[] trustManagers;
             HostnameVerifier hostnameVerifier;
-            if (!verifyingSsl) {
-                trustManagers = new TrustManager[]{
-                        new X509TrustManager() {
-                            @Override
-                            public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType) throws CertificateException {
-                            }
+            // Certificate and hostname verification is always on. The generated trust-all
+            // branch for verifyingSsl == false was removed on purpose; see setVerifyingSsl.
+            TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
 
-                            @Override
-                            public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType) throws CertificateException {
-                            }
-
-                            @Override
-                            public java.security.cert.X509Certificate[] getAcceptedIssuers() {
-                                return new java.security.cert.X509Certificate[]{};
-                            }
-                        }
-                };
-                hostnameVerifier = new HostnameVerifier() {
-                    @Override
-                    public boolean verify(String hostname, SSLSession session) {
-                        return true;
-                    }
-                };
+            if (sslCaCert == null) {
+                trustManagerFactory.init((KeyStore) null);
             } else {
-                TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
-
-                if (sslCaCert == null) {
-                    trustManagerFactory.init((KeyStore) null);
-                } else {
-                    char[] password = null; // Any password will work.
-                    CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
-                    Collection<? extends Certificate> certificates = certificateFactory.generateCertificates(sslCaCert);
-                    if (certificates.isEmpty()) {
-                        throw new IllegalArgumentException("expected non-empty set of trusted certificates");
-                    }
-                    KeyStore caKeyStore = newEmptyKeyStore(password);
-                    int index = 0;
-                    for (Certificate certificate : certificates) {
-                        String certificateAlias = "ca" + (index++);
-                        caKeyStore.setCertificateEntry(certificateAlias, certificate);
-                    }
-                    trustManagerFactory.init(caKeyStore);
+                char[] password = null; // Any password will work.
+                CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
+                Collection<? extends Certificate> certificates = certificateFactory.generateCertificates(sslCaCert);
+                if (certificates.isEmpty()) {
+                    throw new IllegalArgumentException("expected non-empty set of trusted certificates");
                 }
-                trustManagers = trustManagerFactory.getTrustManagers();
-                hostnameVerifier = OkHostnameVerifier.INSTANCE;
+                KeyStore caKeyStore = newEmptyKeyStore(password);
+                int index = 0;
+                for (Certificate certificate : certificates) {
+                    String certificateAlias = "ca" + (index++);
+                    caKeyStore.setCertificateEntry(certificateAlias, certificate);
+                }
+                trustManagerFactory.init(caKeyStore);
             }
+            trustManagers = trustManagerFactory.getTrustManagers();
+            hostnameVerifier = OkHostnameVerifier.INSTANCE;
 
             SSLContext sslContext = SSLContext.getInstance("TLS");
             sslContext.init(keyManagers, trustManagers, new SecureRandom());
