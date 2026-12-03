@@ -79,7 +79,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>ai.opportify</groupId>
   <artifactId>opportify-sdk-java</artifactId>
-  <version>0.6.1</version>
+  <version>0.7.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -95,7 +95,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "ai.opportify:opportify-sdk-java:0.6.1"
+     implementation "ai.opportify:opportify-sdk-java:0.7.0"
   }
 ```
 
@@ -109,8 +109,12 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/opportify-sdk-java-0.6.1.jar`
+* `target/opportify-sdk-java-0.7.0.jar`
 * `target/lib/*.jar`
+
+## Upgrading to 0.7.0
+
+TLS certificate and hostname verification can no longer be turned off. `ApiClient.setVerifyingSsl(false)` now throws `UnsupportedOperationException`; `setVerifyingSsl(true)` still works. To reach a host that uses a private or self-signed CA (for example behind a corporate proxy), pass that CA to `ApiClient.setSslCaCert(InputStream)` instead.
 
 ## Getting Started
 
