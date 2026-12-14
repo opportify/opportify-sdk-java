@@ -28,7 +28,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>ai.opportify</groupId>
   <artifactId>opportify-sdk-java</artifactId>
-  <version>0.6.0</version>
+  <version>0.7.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -44,7 +44,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "ai.opportify:opportify-sdk-java:0.1.0"
+     implementation "ai.opportify:opportify-sdk-java:0.7.0"
   }
 ```
 
@@ -58,7 +58,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/opportify-sdk-java-0.1.0.jar`
+* `target/opportify-sdk-java-0.7.0.jar`
 * `target/lib/*.jar`
 
 ## Getting Started

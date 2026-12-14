@@ -295,7 +295,7 @@ public class ExportStatusResponse {
   }
 
   /**
-   * Pre-signed URL to download the export file. Only present when status is &#x60;COMPLETED&#x60;. Format: uri. Example: \&quot;https://opportify-batch-analysis.s3.amazonaws.com/...\&quot;. 
+   * Pre-signed URL to download the export file. Only present when status is &#x60;COMPLETED&#x60;. Format: uri. Example: \&quot;https://downloads.example.com/exports/...\&quot;. 
    * @return downloadUrl
    */
   @javax.annotation.Nullable
