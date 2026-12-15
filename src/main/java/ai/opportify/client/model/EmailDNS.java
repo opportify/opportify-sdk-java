@@ -56,7 +56,7 @@ public class EmailDNS {
   public static final String SERIALIZED_NAME_MX = "mx";
   @SerializedName(SERIALIZED_NAME_MX)
   @javax.annotation.Nonnull
-  private List<String> mx = new ArrayList<>();
+  private List<String> mx;
 
   public static final String SERIALIZED_NAME_SPF_VALID = "spfValid";
   @SerializedName(SERIALIZED_NAME_SPF_VALID)

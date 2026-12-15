@@ -1,0 +1,308 @@
+{
+  "score": 780,
+  "level": "high",
+  "factors": [
+    "email:disposable-domain",
+    "ip:blocklisted",
+    "velocity:anomaly"
+  ],
+  "sources": {
+    "email": {
+      "emailAddress": "some-email@domain.com",
+      "emailProvider": "google",
+      "emailType": "free",
+      "isDeliverable": "yes",
+      "isCatchAll": false,
+      "isMailboxFull": false,
+      "isReachable": true,
+      "isFormatValid": true,
+      "emailCorrection": "some-email@domain.com",
+      "emailAutoCorrectedFrom": "some-email@domian.com",
+      "addressSignals": {
+        "tagDetected": true,
+        "tagValue": "campaign-123",
+        "normalizedAddress": "noreply@company.com",
+        "isRoleAddress": true,
+        "roleType": "support",
+        "isNoReply": true,
+        "noReplyPattern": "noreply"
+      },
+      "emailDNS": {
+        "mx": [
+          "0 mx1.example.com",
+          "10 mx2.example.com"
+        ],
+        "spfValid": true,
+        "dkimConfigured": true,
+        "dmarcValid": false,
+        "mxRelay": "mx1.example.com",
+        "mxRelayCategory": "google"
+      },
+      "riskReport": {
+        "score": 850,
+        "level": "highest",
+        "baseAnalysis": [
+          "instant-bounce",
+          "mailbox-full",
+          "spoofing-risk",
+          "noreply-detected",
+          "new-domain"
+        ]
+      },
+      "domain": {
+        "name": "company.com",
+        "enrichmentAvailable": true,
+        "creationDate": "2014-05-12T00:00:00Z",
+        "expirationDate": "2026-05-11T23:59:59Z",
+        "updatedDate": "2024-11-01T08:30:00Z",
+        "ageYears": 11,
+        "registrar": "Namecheap, Inc.",
+        "isBlockListed": false,
+        "mtaStsStatus": "present",
+        "bimiStatus": "present-no-vmc",
+        "hasVMC": false,
+        "aRecordValid": true,
+        "aRecordReverseHost": "reverse.company.com",
+        "sslValid": true
+      }
+    },
+    "ip": {
+      "ipAddress": "203.0.113.42",
+      "ipAddressNumber": 3405803564,
+      "ipType": "IPv4",
+      "ipCidr": "203.0.113.0/24",
+      "connectionType": "wired",
+      "hostReverse": "10.184.114.89.rev.providerhost.com",
+      "geo": {
+        "continent": "North America",
+        "countryCode": "US",
+        "countryName": "United States of America",
+        "countryShortName": "United States",
+        "city": "San Francisco",
+        "currencyCode": "USD",
+        "domainExtension": ".com",
+        "languages": "en-US, es-US, es",
+        "latitude": 37.7749,
+        "longitude": -122.4194,
+        "postalCode": "94105",
+        "phoneIntCode": "1",
+        "region": "California",
+        "timezone": "America/Los_Angeles"
+      },
+      "whois": {
+        "rir": "ARIN",
+        "asn": {
+          "asnId": "15169",
+          "asName": "GOOGLE",
+          "descr": [
+            "Google LLC",
+            "Mountain View, CA"
+          ],
+          "email": [
+            "asn-email@somedomain.com"
+          ]
+        },
+        "organization": {
+          "orgId": "GOOGL",
+          "orgName": "Google LLC",
+          "orgType": "ISP",
+          "descr": [
+            "Leading internet provider",
+            "Mountain View, CA"
+          ],
+          "address": [
+            "1600 Amphitheatre Parkway"
+          ],
+          "country": "US",
+          "phone": [
+            "+1-800-555-1234"
+          ],
+          "fax": [
+            "+1-800-555-5678"
+          ],
+          "email": [
+            "support@organization.com"
+          ]
+        },
+        "abuseContact": {
+          "contactId": "ABUSE123",
+          "contactType": "abuse",
+          "name": "Abuse Desk",
+          "address": [
+            "123 Abuse St, Suite 100"
+          ],
+          "phone": [
+            "+1-800-ABUSE-123"
+          ],
+          "fax": [
+            "+1-800-ABUSE-456"
+          ],
+          "email": [
+            "abuse@organization.com"
+          ]
+        },
+        "adminContact": {
+          "contactId": "ADMIN123",
+          "contactType": "admin",
+          "name": "Admin Desk",
+          "address": [
+            "456 Admin Lane"
+          ],
+          "phone": [
+            "+1-800-ADMIN-123"
+          ],
+          "fax": [
+            "+1-800-ADMIN-456"
+          ],
+          "email": [
+            "admin@organization.com"
+          ]
+        },
+        "techContact": {
+          "contactId": "TECH123",
+          "contactType": "tech",
+          "name": "Tech Desk",
+          "address": [
+            "456 Tech Lane"
+          ],
+          "phone": [
+            "+1-800-TECH-123"
+          ],
+          "fax": [
+            "+1-800-TECH-456"
+          ],
+          "email": [
+            "tech@organization.com"
+          ]
+        }
+      },
+      "trustedProvider": {
+        "isKnownProvider": true,
+        "provider": "ZScaler",
+        "providerType": "ZTNE",
+        "description": "Zero Trust Network Access for Enterprises"
+      },
+      "blocklisted": {
+        "isBlockListed": false,
+        "sources": 0,
+        "activeReports": 0,
+        "lastDetected": "2022-01-01T12:00:00Z"
+      },
+      "riskReport": {
+        "score": 850,
+        "level": "highest",
+        "baseAnalysis": [
+          "ip-blocklisted",
+          "no-reverse-dns",
+          "cloud-hosting"
+        ]
+      }
+    },
+    "content": {
+      "names": {
+        "gibberishScore": 0.12,
+        "isGibberish": false,
+        "spamScore": 0.05,
+        "isSpam": false,
+        "language": "en"
+      },
+      "subject": {
+        "gibberishScore": 0.12,
+        "isGibberish": false,
+        "spamScore": 0.05,
+        "isSpam": false,
+        "language": "en"
+      },
+      "message": {
+        "gibberishScore": 0.12,
+        "isGibberish": false,
+        "spamScore": 0.05,
+        "isSpam": false,
+        "language": "en"
+      },
+      "riskReport": {
+        "score": 650,
+        "level": "high",
+        "baseAnalysis": [
+          "anomaly",
+          "no-strong-risk-signals"
+        ]
+      }
+    },
+    "session": {
+      "clientId": "d3f1a2b4-8c9e-4a7f-b1c5-2d6e7f8a9b0c",
+      "sessionId": "s8e7d6c5-b4a3-4f2e-9d1c-0b8a7f6e5d4c",
+      "fuuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "tokenAge": 45,
+      "tokenValid": true,
+      "detections": [
+        {
+          "name": "bdet",
+          "value": true
+        }
+      ],
+      "score": 750,
+      "level": "high",
+      "factors": [
+        "session:token-invalid",
+        "session:rapid-submit"
+      ],
+      "eventCount": 12,
+      "riskReport": {
+        "score": 650,
+        "level": "high",
+        "baseAnalysis": [
+          "anomaly",
+          "no-strong-risk-signals"
+        ]
+      }
+    },
+    "velocity": {
+      "emailSubmissions": {
+        "last60s": 1,
+        "last300s": 4,
+        "last3600s": 18,
+        "last86400s": 42
+      },
+      "ipSubmissions": {
+        "last60s": 1,
+        "last300s": 4,
+        "last3600s": 18,
+        "last86400s": 42
+      },
+      "phoneSubmissions": {
+        "last60s": 1,
+        "last300s": 4,
+        "last3600s": 18,
+        "last86400s": 42
+      },
+      "anomaly": false,
+      "riskReport": {
+        "score": 650,
+        "level": "high",
+        "baseAnalysis": [
+          "anomaly",
+          "no-strong-risk-signals"
+        ]
+      }
+    },
+    "geo": {
+      "consistent": true,
+      "signals": {
+        "ipCountry": "US",
+        "phoneCountry": "US",
+        "emailDomainCountry": "US",
+        "sessionCountry": "US",
+        "declaredCountry": "GB"
+      },
+      "riskReport": {
+        "score": 650,
+        "level": "high",
+        "baseAnalysis": [
+          "anomaly",
+          "no-strong-risk-signals"
+        ]
+      }
+    }
+  }
+}

@@ -15,16 +15,12 @@ import java.util.Objects;
 /** Shared plumbing for {@link EmailInsights} and {@link IpInsights}. Not part of the public API. */
 abstract class InsightsClient {
 
-    static final String DEFAULT_HOST = "https://api.opportify.ai";
     static final String DEFAULT_PREFIX = "insights";
-    static final String DEFAULT_VERSION = "v1";
-
-    private static final String AUTH_NAME = "opportifyToken";
 
     final ApiClient apiClient;
-    private String host = DEFAULT_HOST;
+    private String host = ClientSupport.DEFAULT_HOST;
     private String prefix = DEFAULT_PREFIX;
-    private String version = DEFAULT_VERSION;
+    private String version = ClientSupport.DEFAULT_VERSION;
 
     InsightsClient(String apiKey) {
         this(newApiClient(apiKey));
@@ -36,16 +32,14 @@ abstract class InsightsClient {
     }
 
     private static ApiClient newApiClient(String apiKey) {
-        if (apiKey == null || apiKey.trim().isEmpty()) {
-            throw new IllegalArgumentException("apiKey must not be empty");
-        }
+        String key = ClientSupport.requireText(apiKey, "apiKey");
         ApiClient client = new ApiClient();
-        ((ApiKeyAuth) client.getAuthentication(AUTH_NAME)).setApiKey(apiKey.trim());
+        ((ApiKeyAuth) client.getAuthentication(ClientSupport.AUTH_NAME)).setApiKey(key);
         return client;
     }
 
     final void setHostValue(String host) {
-        this.host = requireText(host, "host");
+        this.host = ClientSupport.requireText(host, "host");
         updateBasePath();
     }
 
@@ -78,46 +72,19 @@ abstract class InsightsClient {
     }
 
     private void updateBasePath() {
-        StringBuilder url = new StringBuilder(stripSlashes(host, true));
-        for (String segment : new String[] {prefix, version}) {
-            String clean = stripSlashes(segment, false);
-            if (!clean.isEmpty()) {
-                url.append('/').append(clean);
-            }
-        }
-        apiClient.setBasePath(url.toString());
-    }
-
-    private static String stripSlashes(String value, boolean trailingOnly) {
-        String result = value.trim();
-        while (result.endsWith("/")) {
-            result = result.substring(0, result.length() - 1);
-        }
-        while (!trailingOnly && result.startsWith("/")) {
-            result = result.substring(1);
-        }
-        return result;
+        apiClient.setBasePath(ClientSupport.basePath(host, prefix, version));
     }
 
     static String requireText(String value, String name) {
-        if (value == null || value.trim().isEmpty()) {
-            throw new IllegalArgumentException(name + " must not be empty");
-        }
-        return value.trim();
-    }
-
-    static File requireFile(File file) {
-        if (file == null || !file.isFile()) {
-            throw new IllegalArgumentException("file must be an existing file: " + file);
-        }
-        return file;
+        return ClientSupport.requireText(value, name);
     }
 
     static <T> T requireNonNull(T value, String name) {
-        if (value == null) {
-            throw new IllegalArgumentException(name + " must not be null");
-        }
-        return value;
+        return ClientSupport.requireNonNull(value, name);
+    }
+
+    static File requireFile(File file) {
+        return ClientSupport.requireFile(file);
     }
 
     /** A call to the generated client. */
@@ -133,13 +100,7 @@ abstract class InsightsClient {
         } catch (JsonParseException | IllegalArgumentException e) {
             // The generated models reject a response that does not match the spec (for example
             // a missing required field). Report it like any other failed call.
-            throw new OpportifyException(
-                    0,
-                    OpportifyException.INVALID_RESPONSE,
-                    "Could not read the API response: " + e.getMessage(),
-                    null,
-                    null,
-                    e);
+            throw OpportifyException.invalidResponse(e);
         }
     }
 
@@ -172,7 +133,7 @@ abstract class InsightsClient {
                                     formParams == null
                                             ? new HashMap<String, Object>()
                                             : formParams,
-                                    new String[] {AUTH_NAME},
+                                    new String[] {ClientSupport.AUTH_NAME},
                                     null);
                     return apiClient.<T>execute(call, returnType).getData();
                 });

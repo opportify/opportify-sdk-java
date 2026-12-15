@@ -4,11 +4,12 @@
 
 | Path | What it is | Maintained |
 |---|---|---|
-| `src/main/java/ai/opportify/sdk/` | `EmailInsights`, `IpInsights`, `OpportifyException`: the simple entry points | by hand |
-| `src/main/java/ai/opportify/client/` | Client, API classes and models generated from the OpenAPI specification | generated, never edit by hand |
-| `docs/` | Reference pages for the generated API classes and models | generated |
-| `src/test/` | Tests for the wrapper and for the TLS hardening in `ApiClient` | by hand |
-| `openapi-generator-config.yaml` | Generator settings: packages, Maven coordinates, metadata, type mappings | by hand |
+| `src/main/java/ai/opportify/sdk/` | `FraudProtection`, `EmailInsights`, `IpInsights`, `OpportifyException`: the simple entry points | by hand |
+| `src/main/java/ai/opportify/client/` (except `fraud/`) | Insights API client, API classes and models, generated from `openapi-insights.yml` | generated, never edit by hand |
+| `src/main/java/ai/opportify/client/fraud/` | Fraud Protection API client, API class and models, generated from `openapi-fraud-intel.yml` | generated, never edit by hand |
+| `docs/`, `docs/fraud/` | Reference pages for the generated Insights and Fraud Protection classes | generated |
+| `src/test/` | Tests for the wrapper and for the TLS hardening in both `ApiClient`s | by hand |
+| `openapi-generator-config.yaml`, `openapi-generator-fraud-config.yaml` | Generator settings for each API: packages, Maven coordinates, metadata, type mappings | by hand |
 | `.openapi-generator-ignore` | Files the generator must not create or overwrite | by hand |
 | `scripts/generate.sh` | Regenerates the client and re-applies the local patches | by hand |
 | `scripts/patches/` | Changes to generated code that must survive regeneration | by hand |
@@ -36,34 +37,54 @@ mvn -B install -DskipTests
 
 and depend on `ai.opportify:opportify-sdk-java` with the version from `pom.xml`.
 
-## Regenerating the client
+## Regenerating the clients
 
-The code in `src/main/java/ai/opportify/client` and `docs/` is generated from the Opportify Insights OpenAPI specification (`openapi-insights.yml`). To regenerate it:
+The SDK wraps two generated clients, one per OpenAPI specification:
+
+| Specification | Server | Generated into |
+|---|---|---|
+| `openapi-insights.yml` (Email Insights, IP Insights) | `https://api.opportify.ai/insights/v1` | `ai.opportify.client`, `docs/` |
+| `openapi-fraud-intel.yml` (Fraud Protection) | `https://api.opportify.ai/intel/v1` | `ai.opportify.client.fraud`, `docs/fraud/` |
+
+The Fraud Protection client has its own packages and `ApiClient`, so models that both specifications define (such as `Geo` or `RiskReportEmail`) cannot clash. To regenerate both:
 
 ```shell
-scripts/generate.sh path/to/openapi-insights.yml
+scripts/generate.sh path/to/openapi-insights.yml path/to/openapi-fraud-intel.yml
 ```
 
 The script:
 
 1. checks that the installed OpenAPI Generator is the pinned version (7.28.0);
-2. deletes `src/main/java/ai/opportify/client` and `docs/`, so models removed from the specification do not linger;
-3. runs `openapi-generator generate` with `openapi-generator-config.yaml`. The config sets the `ai.opportify` packages and Maven coordinates, the project metadata, the User-Agent, maps `date-time` fields to `String`, and keeps unknown response fields instead of failing (`disallowAdditionalPropertiesIfNotPresent: false`). No find-and-replace is needed afterwards;
-4. removes imports of models the generator referenced but did not create (multipart-only request schemas);
-5. applies every patch in `scripts/patches/`.
+2. deletes `src/main/java/ai/opportify/client` and `docs/`, so models removed from a specification do not linger;
+3. generates the Insights client in place with `openapi-generator-config.yaml`;
+4. generates the Fraud Protection client in a temporary folder with `openapi-generator-fraud-config.yaml` and copies only its sources and docs into the project;
+5. removes imports of models the generator referenced but did not create (multipart-only request schemas);
+6. applies every patch in `scripts/patches/`.
+
+The two config files differ only in their packages. They set the Maven coordinates, project metadata and User-Agent, map `date-time` fields to `String`, keep unknown response fields instead of failing (`disallowAdditionalPropertiesIfNotPresent: false`), and leave unset list and map fields `null` so they are not sent (`containerDefaultToNull: true`). No find-and-replace is needed afterwards. The step-by-step equivalent for the Insights client is:
+
+```shell
+openapi-generator generate -c openapi-generator-config.yaml -i openapi-insights.yml -o .
+```
+
+and for the Fraud Protection client (then copy `src/main/java/ai/opportify/client/fraud` and `docs/*.md` into `docs/fraud/`):
+
+```shell
+openapi-generator generate -c openapi-generator-fraud-config.yaml -i openapi-fraud-intel.yml -o /tmp/fraud-intel
+```
 
 `.openapi-generator-ignore` keeps the generator away from `pom.xml`, `README.md`, `.github/`, `src/test/`, and stops it from adding Gradle, sbt, Android, Travis and `git_push.sh` files that this project does not use.
 
 After regenerating:
 
 1. Review the diff. Look for added, removed or changed models and endpoints.
-2. If the API gained endpoints, add matching methods to `EmailInsights`/`IpInsights` and tests for them.
+2. If an API gained endpoints, add matching methods to `FraudProtection`, `EmailInsights` or `IpInsights`, with tests.
 3. Update the endpoint and model lists in the README's *API Reference* from the generated output if they changed.
 4. Bump the version (see below) and run `mvn -B verify`.
 
 ### Local patches
 
-`scripts/patches/0001-apiclient-always-verify-tls.patch` removes the generated trust-all TLS code: `ApiClient.setVerifyingSsl(false)` throws, and certificate and hostname verification is always on. `ApiClientTlsTest` fails if a regeneration brings the old behaviour back.
+`scripts/patches/0001-apiclient-always-verify-tls.patch` (Insights) and `0002-fraud-apiclient-always-verify-tls.patch` (Fraud Protection) remove the generated trust-all TLS code: `ApiClient.setVerifyingSsl(false)` throws, and certificate and hostname verification is always on. `ApiClientTlsTest` and `FraudApiClientTlsTest` fail if a regeneration brings the old behaviour back.
 
 If a patch no longer applies after a generator upgrade, `git apply` stops the script. Re-apply the change by hand to the newly generated file, then refresh the patch:
 
@@ -80,7 +101,7 @@ Change `GENERATOR_VERSION` in `scripts/generate.sh`, regenerate, and compare the
 
 ## Versioning
 
-The version lives in `pom.xml` (`<version>`), `openapi-generator-config.yaml` (`artifactVersion` and `httpUserAgent`) and the install snippets in `README.md`. Keep them in step. Before 1.0, use a minor bump for new endpoints or models and for breaking changes (and add an *Upgrading to X* note to the README), a patch bump otherwise.
+The version lives in `pom.xml` (`<version>`), both `openapi-generator-*config.yaml` files (`artifactVersion` and `httpUserAgent`) and the install snippets in `README.md`. Keep them in step. Before 1.0, use a minor bump for new endpoints or models and for breaking changes (and add an *Upgrading to X* note to the README), a patch bump otherwise.
 
 ## Releasing
 

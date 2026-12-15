@@ -7,7 +7,7 @@
     <name>Opportify SDK for Java</name>
     <version>0.8.0</version>
     <url>https://github.com/opportify/opportify-sdk-java</url>
-    <description>Official Opportify SDK for Java: Email Insights and IP Insights APIs for fraud prevention and security.</description>
+    <description>Official Opportify SDK for Java: Fraud Protection, Email Insights and IP Insights APIs for fraud prevention and security.</description>
     <scm>
         <connection>scm:git:git://github.com/opportify/opportify-sdk-java.git</connection>
         <developerConnection>scm:git:ssh://git@github.com/opportify/opportify-sdk-java.git</developerConnection>

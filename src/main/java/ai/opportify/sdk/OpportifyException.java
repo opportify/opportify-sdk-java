@@ -62,14 +62,27 @@ public class OpportifyException extends RuntimeException {
     }
 
     /**
-     * Converts an exception from the generated client.
+     * Converts an exception from the generated Insights client.
      *
      * @param e the exception thrown by the generated client
      * @return the matching {@code OpportifyException}
      */
     public static OpportifyException from(ApiException e) {
-        int status = e.getCode();
-        String body = e.getResponseBody();
+        return from(e.getCode(), e.getResponseHeaders(), e.getResponseBody(), e);
+    }
+
+    /**
+     * Converts an exception from the generated Fraud Protection client.
+     *
+     * @param e the exception thrown by the generated client
+     * @return the matching {@code OpportifyException}
+     */
+    public static OpportifyException from(ai.opportify.client.fraud.ApiException e) {
+        return from(e.getCode(), e.getResponseHeaders(), e.getResponseBody(), e);
+    }
+
+    private static OpportifyException from(
+            int status, Map<String, List<String>> headers, String body, Exception e) {
         if (status <= 0) {
             String message = e.getMessage();
             if (message == null && e.getCause() != null) {
@@ -79,7 +92,7 @@ public class OpportifyException extends RuntimeException {
                     0,
                     REQUEST_ERROR,
                     message == null ? "Request failed" : message,
-                    e.getResponseHeaders(),
+                    headers,
                     body,
                     e);
         }
@@ -100,8 +113,17 @@ public class OpportifyException extends RuntimeException {
                             ? body.trim()
                             : "Request failed with HTTP status " + status;
         }
+        return new OpportifyException(status, errorCode, errorMessage, headers, body, e);
+    }
+
+    static OpportifyException invalidResponse(RuntimeException e) {
         return new OpportifyException(
-                status, errorCode, errorMessage, e.getResponseHeaders(), body, e);
+                0,
+                INVALID_RESPONSE,
+                "Could not read the API response: " + e.getMessage(),
+                null,
+                null,
+                e);
     }
 
     /**

@@ -203,7 +203,8 @@ public class EmailInsightsTest {
         RecordedRequest create = server.takeRequest();
         assertEquals("POST", create.getMethod());
         assertEquals("/insights/v1/email/batch/job-1/exports", create.getPath());
-        assertTrue(create.getBody().readUtf8().contains("\"exportType\":\"csv\""));
+        String createBody = create.getBody().readUtf8();
+        assertEquals("{\"exportType\":\"csv\"}", createBody);
         assertEquals("/insights/v1/email/batch/job-1/exports/exp-1", server.takeRequest().getPath());
     }
 

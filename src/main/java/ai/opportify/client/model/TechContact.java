@@ -71,22 +71,22 @@ public class TechContact {
   public static final String SERIALIZED_NAME_ADDRESS = "address";
   @SerializedName(SERIALIZED_NAME_ADDRESS)
   @javax.annotation.Nullable
-  private List<String> address = new ArrayList<>();
+  private List<String> address;
 
   public static final String SERIALIZED_NAME_PHONE = "phone";
   @SerializedName(SERIALIZED_NAME_PHONE)
   @javax.annotation.Nullable
-  private List<String> phone = new ArrayList<>();
+  private List<String> phone;
 
   public static final String SERIALIZED_NAME_FAX = "fax";
   @SerializedName(SERIALIZED_NAME_FAX)
   @javax.annotation.Nullable
-  private List<String> fax = new ArrayList<>();
+  private List<String> fax;
 
   public static final String SERIALIZED_NAME_EMAIL = "email";
   @SerializedName(SERIALIZED_NAME_EMAIL)
   @javax.annotation.Nullable
-  private List<String> email = new ArrayList<>();
+  private List<String> email;
 
   public TechContact() {
   }

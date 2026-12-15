@@ -66,7 +66,7 @@ public class RiskReportEmail {
   public static final String SERIALIZED_NAME_BASE_ANALYSIS = "baseAnalysis";
   @SerializedName(SERIALIZED_NAME_BASE_ANALYSIS)
   @javax.annotation.Nullable
-  private List<String> baseAnalysis = new ArrayList<>();
+  private List<String> baseAnalysis;
 
   public RiskReportEmail() {
   }

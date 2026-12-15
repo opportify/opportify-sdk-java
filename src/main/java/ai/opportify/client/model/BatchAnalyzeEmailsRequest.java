@@ -56,7 +56,7 @@ public class BatchAnalyzeEmailsRequest {
   public static final String SERIALIZED_NAME_EMAILS = "emails";
   @SerializedName(SERIALIZED_NAME_EMAILS)
   @javax.annotation.Nonnull
-  private List<String> emails = new ArrayList<>();
+  private List<String> emails;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)

@@ -1,4 +1,4 @@
-Keep TLS certificate and hostname verification always on.
+Keep TLS certificate and hostname verification always on in the Insights client.
 setVerifyingSsl(false) throws instead of installing a trust-all TrustManager and HostnameVerifier.
 Guarded by src/test/java/ai/opportify/client/ApiClientTlsTest.java.
 

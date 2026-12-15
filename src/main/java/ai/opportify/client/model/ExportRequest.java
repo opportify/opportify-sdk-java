@@ -63,12 +63,12 @@ public class ExportRequest {
   public static final String SERIALIZED_NAME_FILTERS = "filters";
   @SerializedName(SERIALIZED_NAME_FILTERS)
   @javax.annotation.Nullable
-  private Map<String, Object> filters = new HashMap<>();
+  private Map<String, Object> filters;
 
   public static final String SERIALIZED_NAME_COLUMNS = "columns";
   @SerializedName(SERIALIZED_NAME_COLUMNS)
   @javax.annotation.Nullable
-  private List<String> columns = new ArrayList<>();
+  private List<String> columns;
 
   public ExportRequest() {
   }

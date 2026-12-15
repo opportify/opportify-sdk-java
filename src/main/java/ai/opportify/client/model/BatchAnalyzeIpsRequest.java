@@ -56,7 +56,7 @@ public class BatchAnalyzeIpsRequest {
   public static final String SERIALIZED_NAME_IPS = "ips";
   @SerializedName(SERIALIZED_NAME_IPS)
   @javax.annotation.Nonnull
-  private List<String> ips = new ArrayList<>();
+  private List<String> ips;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)

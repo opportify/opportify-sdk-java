@@ -66,12 +66,12 @@ public class Asn {
   public static final String SERIALIZED_NAME_DESCR = "descr";
   @SerializedName(SERIALIZED_NAME_DESCR)
   @javax.annotation.Nullable
-  private List<String> descr = new ArrayList<>();
+  private List<String> descr;
 
   public static final String SERIALIZED_NAME_EMAIL = "email";
   @SerializedName(SERIALIZED_NAME_EMAIL)
   @javax.annotation.Nullable
-  private List<String> email = new ArrayList<>();
+  private List<String> email;
 
   public Asn() {
   }

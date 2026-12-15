@@ -77,12 +77,12 @@ public class ExportStatusResponse {
   public static final String SERIALIZED_NAME_FILTERS = "filters";
   @SerializedName(SERIALIZED_NAME_FILTERS)
   @javax.annotation.Nullable
-  private List<ExportFilter> filters = new ArrayList<>();
+  private List<ExportFilter> filters;
 
   public static final String SERIALIZED_NAME_COLUMNS = "columns";
   @SerializedName(SERIALIZED_NAME_COLUMNS)
   @javax.annotation.Nullable
-  private List<String> columns = new ArrayList<>();
+  private List<String> columns;
 
   public static final String SERIALIZED_NAME_REQUESTED_AT = "requestedAt";
   @SerializedName(SERIALIZED_NAME_REQUESTED_AT)
