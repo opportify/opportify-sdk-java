@@ -177,7 +177,7 @@ Pull requests that change `pom.xml` or `publish.yml` run a dry run that builds t
 
 ### One-off setup
 
-The workflow reads these GitHub Actions secrets (repository, organization or the `maven-central` environment):
+The workflow reads these secrets. Store them as secrets of the `maven-central` environment (Settings → Environments), not as repository or organization secrets: then only the publish job, which runs for release tags and has a read-only token, can read them.
 
 | Secret | What it is |
 |---|---|

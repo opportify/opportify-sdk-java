@@ -22,6 +22,6 @@
 # Then explicitly reverse the ignore rule for a single file:
 #!docs/README.md
 
-# Generator leftovers we do not ship (see the "API SDKs" Confluence page)
+# Generator leftovers we do not ship
 .travis.yml
 git_push.sh
