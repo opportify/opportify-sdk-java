@@ -19,7 +19,7 @@
 |**emailAutoCorrectedFrom** | **String** | The original email address provided in the request, before auto-correction was applied. This field is only present when &#x60;enableAutoCorrection&#x60; is &#x60;true&#x60; AND the system automatically applied a correction.  When this field is present, it indicates that: - The user submitted this email address - The system detected a confident correction - &#x60;emailAddress&#x60; contains the corrected value used for analysis - &#x60;emailCorrection&#x60; contains the same corrected value  |  [optional] |
 |**addressSignals** | [**AddressSignals**](AddressSignals.md) | Local-part parsing details for the analyzed address. Always present; fields default to empty strings when a signal is not applicable. |  |
 |**emailDNS** | [**EmailDNS**](EmailDNS.md) |  |  |
-|**riskReport** | [**RiskReportEmail**](RiskReportEmail.md) | AI-generated risk report detailing the evaluated risk bucket. Returned only when &#x60;enableAI&#x60; is true. |  [optional] |
+|**riskReport** | [**RiskReportEmail**](RiskReportEmail.md) | Risk report detailing the evaluated risk bucket. Returned only when &#x60;enableAI&#x60; is true. |  [optional] |
 |**domain** | [**EmailDomain**](EmailDomain.md) | Domain summary derived from enrichment providers. Omitted when enrichment is unavailable or &#x60;enableDomainEnrichment&#x60; is set to &#x60;false&#x60;. |  [optional] |
 
 

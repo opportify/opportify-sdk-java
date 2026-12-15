@@ -1,160 +1,86 @@
+# Developing the Opportify SDK for Java
+
+## Layout
+
+| Path | What it is | Maintained |
+|---|---|---|
+| `src/main/java/ai/opportify/sdk/` | `EmailInsights`, `IpInsights`, `OpportifyException`: the simple entry points | by hand |
+| `src/main/java/ai/opportify/client/` | Client, API classes and models generated from the OpenAPI specification | generated, never edit by hand |
+| `docs/` | Reference pages for the generated API classes and models | generated |
+| `src/test/` | Tests for the wrapper and for the TLS hardening in `ApiClient` | by hand |
+| `openapi-generator-config.yaml` | Generator settings: packages, Maven coordinates, metadata, type mappings | by hand |
+| `.openapi-generator-ignore` | Files the generator must not create or overwrite | by hand |
+| `scripts/generate.sh` | Regenerates the client and re-applies the local patches | by hand |
+| `scripts/patches/` | Changes to generated code that must survive regeneration | by hand |
+| `pom.xml`, `README.md` | Build, release profile, user documentation | by hand |
+
 ## Requirements
 
-Building the API client library requires:
-1. Java 1.8+
-2. Maven (3.8.3+)/Gradle (7.2+)
+- JDK 17 or 21 to build (the library itself targets Java 8)
+- Maven 3.9.x. The release build pins 3.9.16 (see `.github/scripts/install-maven.sh`); avoid Maven 3.10.0, which breaks the Central bundle.
+- [OpenAPI Generator](https://openapi-generator.tech) CLI **7.28.0**, only to regenerate (`brew install openapi-generator`)
 
-## Installation
-
-To install the API client library to your local Maven repository, run:
+## Build and test
 
 ```shell
-mvn clean install
+mvn -B verify
 ```
 
-### Maven users
+This compiles, runs the tests and builds the jar, sources jar and javadoc jar. The tests use OkHttp's `MockWebServer`, so they need no API key or network access.
 
-Add this dependency to your project's POM:
-
-```xml
-<dependency>
-  <groupId>ai.opportify</groupId>
-  <artifactId>opportify-sdk-java</artifactId>
-  <version>0.7.0</version>
-  <scope>compile</scope>
-</dependency>
-```
-
-### Gradle users
-
-Add this dependency to your project's build file:
-
-```groovy
-  repositories {
-    mavenCentral()     // Needed if the 'opportify-sdk-java' jar has been published to maven central.
-    mavenLocal()       // Needed if the 'opportify-sdk-java' jar has been published to the local maven repo.
-  }
-
-  dependencies {
-     implementation "ai.opportify:opportify-sdk-java:0.7.0"
-  }
-```
-
-### Local development
-
-At first generate the JAR by executing:
+To try a local build in another project, install it to your local Maven repository:
 
 ```shell
-mvn clean package
+mvn -B install -DskipTests
 ```
 
-Then manually install the following JARs:
+and depend on `ai.opportify:opportify-sdk-java` with the version from `pom.xml`.
 
-* `target/opportify-sdk-java-0.7.0.jar`
-* `target/lib/*.jar`
+## Regenerating the client
 
-## Getting Started
+The code in `src/main/java/ai/opportify/client` and `docs/` is generated from the Opportify Insights OpenAPI specification (`openapi-insights.yml`). To regenerate it:
 
-Please follow the [installation](#installation) instruction and execute the following Java code:
-
-```java
-
-// Import classes:
-import ai.opportify.client.ApiClient;
-import ai.opportify.client.ApiException;
-import ai.opportify.client.Configuration;
-import ai.opportify.client.auth.*;
-import ai.opportify.client.model.*;
-import ai.opportify.client.api.EmailInsightsApi;
-
-public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.opportify.ai/insights/v1");
-    
-    // Configure API key authorization: opportifyToken
-    ApiKeyAuth opportifyToken = (ApiKeyAuth) defaultClient.getAuthentication("opportifyToken");
-    opportifyToken.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //opportifyToken.setApiKeyPrefix("Token");
-
-    EmailInsightsApi apiInstance = new EmailInsightsApi(defaultClient);
-    AnalyzeEmailRequest analyzeEmailRequest = new AnalyzeEmailRequest(); // AnalyzeEmailRequest | 
-    try {
-      AnalyzeEmail200Response result = apiInstance.analyzeEmail(analyzeEmailRequest);
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling EmailInsightsApi#analyzeEmail");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
-    }
-  }
-}
-
+```shell
+scripts/generate.sh path/to/openapi-insights.yml
 ```
 
-## Documentation for API Endpoints
+The script:
 
-All URIs are relative to *https://api.opportify.ai/insights/v1*
+1. checks that the installed OpenAPI Generator is the pinned version (7.28.0);
+2. deletes `src/main/java/ai/opportify/client` and `docs/`, so models removed from the specification do not linger;
+3. runs `openapi-generator generate` with `openapi-generator-config.yaml`. The config sets the `ai.opportify` packages and Maven coordinates, the project metadata, the User-Agent, maps `date-time` fields to `String`, and keeps unknown response fields instead of failing (`disallowAdditionalPropertiesIfNotPresent: false`). No find-and-replace is needed afterwards;
+4. removes imports of models the generator referenced but did not create (multipart-only request schemas);
+5. applies every patch in `scripts/patches/`.
 
-Class | Method | HTTP request | Description
------------- | ------------- | ------------- | -------------
-*EmailInsightsApi* | [**analyzeEmail**](docs/EmailInsightsApi.md#analyzeEmail) | **POST** /email/analyze | Analyze Email
-*IpInsightsApi* | [**analyzeIp**](docs/IpInsightsApi.md#analyzeIp) | **POST** /ip/analyze | Analyze IP
+`.openapi-generator-ignore` keeps the generator away from `pom.xml`, `README.md`, `.github/`, `src/test/`, and stops it from adding Gradle, sbt, Android, Travis and `git_push.sh` files that this project does not use.
 
+After regenerating:
 
-## Documentation for Models
+1. Review the diff. Look for added, removed or changed models and endpoints.
+2. If the API gained endpoints, add matching methods to `EmailInsights`/`IpInsights` and tests for them.
+3. Update the endpoint and model lists in the README's *API Reference* from the generated output if they changed.
+4. Bump the version (see below) and run `mvn -B verify`.
 
- - [AbuseContact](docs/AbuseContact.md)
- - [AdminContact](docs/AdminContact.md)
- - [AnalyzeEmail200Response](docs/AnalyzeEmail200Response.md)
- - [AnalyzeEmail400Response](docs/AnalyzeEmail400Response.md)
- - [AnalyzeEmail400ResponseError](docs/AnalyzeEmail400ResponseError.md)
- - [AnalyzeEmail500Response](docs/AnalyzeEmail500Response.md)
- - [AnalyzeEmail500ResponseError](docs/AnalyzeEmail500ResponseError.md)
- - [AnalyzeEmailRequest](docs/AnalyzeEmailRequest.md)
- - [AnalyzeIp200Response](docs/AnalyzeIp200Response.md)
- - [AnalyzeIp400Response](docs/AnalyzeIp400Response.md)
- - [AnalyzeIp400ResponseError](docs/AnalyzeIp400ResponseError.md)
- - [AnalyzeIp404Response](docs/AnalyzeIp404Response.md)
- - [AnalyzeIp500Response](docs/AnalyzeIp500Response.md)
- - [AnalyzeIpRequest](docs/AnalyzeIpRequest.md)
- - [Asn](docs/Asn.md)
- - [BlockListed](docs/BlockListed.md)
- - [EmailDNS](docs/EmailDNS.md)
- - [Geo](docs/Geo.md)
- - [INTERNALERROR](docs/INTERNALERROR.md)
- - [INVALIDEMAIL](docs/INVALIDEMAIL.md)
- - [IPVALIDATIONFAILED](docs/IPVALIDATIONFAILED.md)
- - [MALFORMEDREQUEST](docs/MALFORMEDREQUEST.md)
- - [NOTFOUND](docs/NOTFOUND.md)
- - [Organization](docs/Organization.md)
- - [RiskReport](docs/RiskReport.md)
- - [TechContact](docs/TechContact.md)
- - [TrustedProvider](docs/TrustedProvider.md)
- - [Whois](docs/Whois.md)
+### Local patches
 
+`scripts/patches/0001-apiclient-always-verify-tls.patch` removes the generated trust-all TLS code: `ApiClient.setVerifyingSsl(false)` throws, and certificate and hostname verification is always on. `ApiClientTlsTest` fails if a regeneration brings the old behaviour back.
 
-<a id="documentation-for-authorization"></a>
-## Documentation for Authorization
+If a patch no longer applies after a generator upgrade, `git apply` stops the script. Re-apply the change by hand to the newly generated file, then refresh the patch:
 
+```shell
+# with the freshly generated, unpatched file saved as /tmp/ApiClient.orig.java
+diff -u --label a/src/main/java/ai/opportify/client/ApiClient.java \
+        --label b/src/main/java/ai/opportify/client/ApiClient.java \
+        /tmp/ApiClient.orig.java src/main/java/ai/opportify/client/ApiClient.java
+```
 
-Authentication schemes defined for the API:
-<a id="opportifyToken"></a>
-### opportifyToken
+### Upgrading OpenAPI Generator
 
-- **Type**: API key
-- **API key parameter name**: x-opportify-token
-- **Location**: HTTP header
+Change `GENERATOR_VERSION` in `scripts/generate.sh`, regenerate, and compare the generated `pom.xml` (write it to a scratch folder with `openapi-generator generate -c openapi-generator-config.yaml -i openapi-insights.yml -o /tmp/gen`) with ours: bring over new dependency versions by hand, since `pom.xml` is not regenerated.
 
+## Versioning
 
-## Recommendation
-
-It's recommended to create an instance of `ApiClient` per thread in a multithreaded environment to avoid any potential issues.
-
-## Author
+The version lives in `pom.xml` (`<version>`), `openapi-generator-config.yaml` (`artifactVersion` and `httpUserAgent`) and the install snippets in `README.md`. Keep them in step. Before 1.0, use a minor bump for new endpoints or models and for breaking changes (and add an *Upgrading to X* note to the README), a patch bump otherwise.
 
 ## Releasing
 

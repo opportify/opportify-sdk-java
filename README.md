@@ -1,154 +1,252 @@
-# opportify-sdk-java
+# Opportify SDK for Java
 
-Opportify Insights API
-- API version: 0.6.1
-  - Build date: 2026-01-31T14:35:15.553092-08:00[America/Los_Angeles]
-  - Generator version: 7.12.0
+Official Java SDK for the [Opportify](https://www.opportify.ai?utm_source=opportify-sdk-java&utm_medium=readme&utm_campaign=developer-ecosystem) Insights API: **Email Insights** and **IP Insights** for fraud prevention, lead quality and security.
+
+[Sign Up Free](https://www.opportify.ai?utm_source=opportify-sdk-java&utm_medium=readme&utm_campaign=developer-ecosystem)
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Getting Started](#getting-started)
+  - [Email Insights](#email-insights)
+  - [IP Insights](#ip-insights)
+- [Batch Analysis](#batch-analysis)
+- [Batch Exports](#batch-exports)
+- [Handling Errors](#handling-errors)
+- [Configuration](#configuration)
+- [Using the Generated Client Directly](#using-the-generated-client-directly)
+- [Upgrading](#upgrading)
+- [API Reference](#api-reference)
+- [Development](#development)
 
 ## Overview
 
-The **Opportify Insights API** provides access to a powerful and up-to-date platform. With advanced data warehousing and AI-driven capabilities, this API is designed to empower your business to make informed, data-driven decisions and effectively assess potential risks.
+The **Opportify Insights API** gives you real-time risk intelligence on email addresses and IP addresses.
 
-### Base URL
-Use the following base URL for all API requests:
+- **Email Insights**: syntax validation, email type (free, disposable, private), live deliverability checks (reachable, deliverable, catch-all, mailbox full), auto-correction of common typos, role and no-reply detection, SPF/DKIM/DMARC and domain enrichment, and a risk score from 200 to 1000.
+- **IP Insights**: connection type (wired, mobile, enterprise, satellite, VPN, cloud provider, open proxy, Tor), geolocation, WHOIS, trusted provider recognition, blocklist reports, and a risk score from 200 to 1000.
+- **Batch analysis and exports** for both: submit a list, a text file or a CSV/TSV/XLSX upload, track the job, and download the results or a filtered export.
 
-```plaintext
-https://api.opportify.ai/insights/v1/<service>/<endpoint>
-```
-
-### Features
-- [**Email Insights:**](/docs/api/api-reference/email-insights)
-  - Validate email syntax.
-  - Identify email types (free, disposable, private or unknown).
-  - Real time verifications:
-    - Reachable: Confirms if the email domain has valid MX DNS records using DNS lookup.
-    - Deliverable: Simulates an SMTP handshake to check if the email address exists and is deliverable.
-    - Catch-All: Detects if the domain accepts all emails (catch-all configuration).
-  - Intelligent Error Correction: Automatically corrects well-known misspelled email addresses.
-  - Risk Report: Provides an AI-driven normalized score (200-1000) to evaluate email risk, using predefined thresholds.
-  
-  [Access Documentation >>](/docs/api/api-reference/email-insights)
-
-- [**IP Insights:**](/docs/api/api-reference/ip-insights)
-  - Connection types: Detects connection types such as `wired`, `mobile`, `enterprise`, `satellite`, `VPN`, `cloud-provider`, `open-proxy`, or `Tor`.
-  - Geo location: Delivers detailed insights such as country, city, timezone, language preferences, and additional location-based information to enhance regional understanding.
-  - WHOIS: Provides main details including RIR, ASN, organization, and abuse/admin/technical contacts.
-  - Trusted Provider Recognition: Identifies if the IP is part of a known trusted provider (e.g., ZTNA - Zero Trust Network Access).
-  - Blocklist Reports: Retrieves up-to-date blocklist statuses, active reports, and the latest detections.
-  - Risk Report: Delivers an AI-driven normalized score (200-1000) to evaluate IP risk, supported by predefined thresholds.
-
-  [Access Documentation >>](/docs/api/api-reference/ip-insights)
-
-### Authentication & Security
-- **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use. 
-- **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API.
-- **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body.
-
-
-
-*Automatically generated by the [OpenAPI Generator](https://www.opportify.ai?utm_source=opportify-sdk-java&utm_medium=readme&utm_campaign=developer-ecosystem)*
-
+All requests go to `https://api.opportify.ai/insights/v1` and are authenticated with your API key in the `x-opportify-token` header. See the [Email Insights](https://www.opportify.ai/products/email-insights?utm_source=opportify-sdk-java&utm_medium=readme&utm_campaign=developer-ecosystem) and [IP Insights](https://www.opportify.ai/products/ip-insights?utm_source=opportify-sdk-java&utm_medium=readme&utm_campaign=developer-ecosystem) product pages and [pricing](https://www.opportify.ai/pricing?utm_source=opportify-sdk-java&utm_medium=readme&utm_campaign=developer-ecosystem).
 
 ## Requirements
 
-Building the API client library requires:
-1. Java 1.8+
-2. Maven (3.8.3+)/Gradle (7.2+)
+Java 8 or later.
 
 ## Installation
 
 The SDK is published on [Maven Central](https://central.sonatype.com/artifact/ai.opportify/opportify-sdk-java) as `ai.opportify:opportify-sdk-java`. Every [GitHub release](https://github.com/opportify/opportify-sdk-java/releases) has the same version there, and the release also carries the signed jars.
 
-### Maven users
-
-Add this dependency to your project's POM:
+### Maven
 
 ```xml
 <dependency>
   <groupId>ai.opportify</groupId>
   <artifactId>opportify-sdk-java</artifactId>
-  <version>0.7.0</version>
-  <scope>compile</scope>
+  <version>0.8.0</version>
 </dependency>
 ```
 
-### Gradle users
-
-Add this dependency to your project's build file:
+### Gradle
 
 ```groovy
-  repositories {
-    mavenCentral()     // Needed if the 'opportify-sdk-java' jar has been published to maven central.
-    mavenLocal()       // Needed if the 'opportify-sdk-java' jar has been published to the local maven repo.
-  }
+repositories {
+    mavenCentral()
+}
 
-  dependencies {
-     implementation "ai.opportify:opportify-sdk-java:0.7.0"
-  }
+dependencies {
+    implementation "ai.opportify:opportify-sdk-java:0.8.0"
+}
 ```
-
-### Others
-
-At first generate the JAR by executing:
-
-```shell
-mvn clean package
-```
-
-Then manually install the following JARs:
-
-* `target/opportify-sdk-java-0.7.0.jar`
-* `target/lib/*.jar`
-
-## Upgrading to 0.7.0
-
-TLS certificate and hostname verification can no longer be turned off. `ApiClient.setVerifyingSsl(false)` now throws `UnsupportedOperationException`; `setVerifyingSsl(true)` still works. To reach a host that uses a private or self-signed CA (for example behind a corporate proxy), pass that CA to `ApiClient.setSslCaCert(InputStream)` instead.
 
 ## Getting Started
 
-Please follow the [installation](#installation) instruction and execute the following Java code:
+The `ai.opportify.sdk` package has one class per product. Each takes your API key and returns the typed response models from `ai.opportify.client.model`.
+
+### Email Insights
 
 ```java
+import ai.opportify.client.model.AnalyzeEmail200Response;
+import ai.opportify.client.model.AnalyzeEmailRequest;
+import ai.opportify.sdk.EmailInsights;
 
-// Import classes:
-import ai.opportify.client.ApiClient;
-import ai.opportify.client.ApiException;
-import ai.opportify.client.Configuration;
-import ai.opportify.client.auth.*;
-import ai.opportify.client.model.*;
-import ai.opportify.client.api.EmailInsightsApi;
+EmailInsights emailInsights = new EmailInsights("YOUR-API-KEY");
 
-public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.opportify.ai/insights/v1");
-    
-    // Configure API key authorization: opportifyToken
-    ApiKeyAuth opportifyToken = (ApiKeyAuth) defaultClient.getAuthentication("opportifyToken");
-    opportifyToken.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //opportifyToken.setApiKeyPrefix("Token");
+AnalyzeEmail200Response result = emailInsights.analyze(new AnalyzeEmailRequest()
+        .email("someone@gmial.com")      // "gmial" is corrected when auto-correction is on
+        .enableAI(true)                   // include the risk report
+        .enableAutoCorrection(true)
+        .enableDomainEnrichment(true));   // include the domain block
 
-    EmailInsightsApi apiInstance = new EmailInsightsApi(defaultClient);
-    AnalyzeEmailRequest analyzeEmailRequest = new AnalyzeEmailRequest(); // AnalyzeEmailRequest | 
-    try {
-      AnalyzeEmail200Response result = apiInstance.analyzeEmail(analyzeEmailRequest);
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling EmailInsightsApi#analyzeEmail");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
-    }
-  }
-}
-
+System.out.println(result.getIsDeliverable());
+System.out.println(result.getRiskReport().getScore());
 ```
 
-## Documentation for API Endpoints
+`emailInsights.analyze("someone@example.com")` sends the email with the API defaults.
 
-All URIs are relative to *https://api.opportify.ai/insights/v1*
+### IP Insights
+
+```java
+import ai.opportify.client.model.AnalyzeIp200Response;
+import ai.opportify.client.model.AnalyzeIpRequest;
+import ai.opportify.sdk.IpInsights;
+
+IpInsights ipInsights = new IpInsights("YOUR-API-KEY");
+
+AnalyzeIp200Response result = ipInsights.analyze(new AnalyzeIpRequest()
+        .ip("203.0.113.10")
+        .enableAI(true));
+
+System.out.println(result.getConnectionType());
+System.out.println(result.getGeo().getCountryName());
+```
+
+## Batch Analysis
+
+Batch jobs run in the background. Submitting one returns a `jobId`; poll `getBatchStatus` until the job is `COMPLETED`, then use the download URLs it returns. JSON and plain-text bodies can be up to 5 MB; file uploads up to about 3.5 MB.
+
+```java
+import ai.opportify.client.model.BatchAnalyzeEmails202Response;
+import ai.opportify.client.model.BatchAnalyzeEmailsRequest;
+import ai.opportify.client.model.GetEmailBatchStatus200Response;
+import java.io.File;
+import java.util.Arrays;
+
+// 1. A list of emails (JSON)
+BatchAnalyzeEmails202Response job = emailInsights.batchAnalyze(new BatchAnalyzeEmailsRequest()
+        .emails(Arrays.asList("first@example.com", "second@example.com"))
+        .name("Newsletter signups")
+        .enableAI(true)
+        .enableAutoCorrection(true));
+
+// 2. Plain text, one email per line
+emailInsights.batchAnalyzeText("first@example.com\nsecond@example.com");
+
+// 3. A CSV, TSV or XLSX file (the email column is detected automatically)
+emailInsights.batchAnalyzeFile(new File("emails.csv"), "Newsletter signups", true, true);
+
+GetEmailBatchStatus200Response status = emailInsights.getBatchStatus(job.getJobId());
+System.out.println(status.getStatus() + " " + status.getProgress() + "%");
+```
+
+`IpInsights` has the same methods: `batchAnalyze(BatchAnalyzeIpsRequest)`, `batchAnalyzeText(String)`, `batchAnalyzeFile(File, String name, Boolean enableAI)` and `getBatchStatus(String)`.
+
+## Batch Exports
+
+Once a batch job is complete you can request a custom export, with filters and a choice of columns:
+
+```java
+import ai.opportify.client.model.ExportCreatedResponse;
+import ai.opportify.client.model.ExportRequest;
+import ai.opportify.client.model.ExportStatusResponse;
+import java.util.Arrays;
+import java.util.Collections;
+
+ExportCreatedResponse export = emailInsights.createBatchExport(jobId, new ExportRequest()
+        .exportType("csv")
+        .filters(Collections.<String, Object>singletonMap("isDeliverable", "yes"))
+        .columns(Arrays.asList("emailAddress", "emailProvider", "riskReport.score")));
+
+ExportStatusResponse exportStatus = emailInsights.getBatchExportStatus(jobId, export.getExportId());
+if ("COMPLETED".equals(exportStatus.getStatus())) {
+    System.out.println(exportStatus.getDownloadUrl());
+}
+```
+
+`createBatchExport(jobId)` exports with the default settings. `IpInsights` has the same export methods.
+
+## Handling Errors
+
+Every method throws `ai.opportify.sdk.OpportifyException`, an unchecked exception, when a call fails:
+
+```java
+import ai.opportify.sdk.OpportifyException;
+
+try {
+    emailInsights.analyze("not-an-email");
+} catch (OpportifyException e) {
+    System.err.println(e.getStatusCode());   // HTTP status, for example 400
+    System.err.println(e.getErrorCode());    // API error code, for example INVALID_EMAIL
+    System.err.println(e.getErrorMessage()); // human-readable message
+}
+```
+
+| `getErrorCode()` | Meaning |
+|---|---|
+| An API code such as `INVALID_EMAIL`, `INVALID_TOKEN`, `QUOTA_EXCEEDED`, `TOO_MANY_REQUESTS` | The API rejected the request. See the error models in the [API reference](#api-reference). |
+| `HTTP_<status>` | The response had no `errorCode`. The message is the response body. |
+| `REQUEST_ERROR` | No response was received (network error, timeout). `getStatusCode()` is `0` and the cause is attached. |
+| `INVALID_RESPONSE` | A response arrived but did not match the API specification. |
+
+Invalid arguments (a blank API key, job ID or email, a missing file) throw `IllegalArgumentException` before any request is sent.
+
+## Configuration
+
+```java
+EmailInsights emailInsights = new EmailInsights("YOUR-API-KEY")
+        .setHost("https://api.opportify.ai")  // default
+        .setPrefix("insights")                // default
+        .setVersion("v1");                    // default
+```
+
+For anything else, such as timeouts, a proxy, or trusting a private CA, configure the underlying generated client:
+
+```java
+import ai.opportify.client.ApiClient;
+
+ApiClient apiClient = emailInsights.getApiClient();
+apiClient.setConnectTimeout(10_000);
+apiClient.setReadTimeout(30_000);
+```
+
+You can also build an `ApiClient` yourself (API key, base path and `OkHttpClient`) and pass it to `new EmailInsights(apiClient)`.
+
+TLS certificate and hostname verification is always on (see [Upgrading to 0.7.0](#upgrading-to-070)).
+
+It is recommended to create one `EmailInsights` or `IpInsights` instance per thread in a multithreaded application, and not to change its settings while requests are in flight.
+
+## Using the Generated Client Directly
+
+`EmailInsights` and `IpInsights` are a thin layer over the client generated from the OpenAPI specification in `ai.opportify.client`. You can use it directly, for example for asynchronous calls (`analyzeEmailAsync`) or to read response headers (`analyzeEmailWithHttpInfo`):
+
+```java
+import ai.opportify.client.ApiClient;
+import ai.opportify.client.ApiException;
+import ai.opportify.client.api.EmailInsightsApi;
+import ai.opportify.client.auth.ApiKeyAuth;
+import ai.opportify.client.model.AnalyzeEmail200Response;
+import ai.opportify.client.model.AnalyzeEmailRequest;
+
+ApiClient apiClient = new ApiClient();
+((ApiKeyAuth) apiClient.getAuthentication("opportifyToken")).setApiKey("YOUR-API-KEY");
+
+EmailInsightsApi api = new EmailInsightsApi(apiClient);
+try {
+    AnalyzeEmail200Response result = api.analyzeEmail(new AnalyzeEmailRequest().email("someone@example.com"));
+} catch (ApiException e) {
+    System.err.println(e.getCode() + " " + e.getResponseBody());
+}
+```
+
+## Upgrading
+
+### Upgrading to 0.8.0
+
+- **New:** `ai.opportify.sdk.EmailInsights`, `ai.opportify.sdk.IpInsights` and `OpportifyException`, a simpler way to call the API (see [Getting Started](#getting-started)). The generated client in `ai.opportify.client` still works as before.
+- **Removed models:** `BatchAnalyzeEmails401Response`, `BatchAnalyzeEmails402Response`, `BatchAnalyzeEmails403Response`, `BatchAnalyzeEmails413Response`, `BatchAnalyzeEmails429Response` and `BatchAnalyzeIps400Response`. The API specification now describes those errors with the shared error models (for example `BatchAnalyzeEmails400Response`, `CreateEmailBatchExport403Response`). No API method returned them; they only matter if your code parsed error bodies into these classes.
+- **More tolerant parsing:** response fields added to the API after this SDK was released no longer make parsing fail. They are available through `getAdditionalProperties()` on each model.
+- **User-Agent:** requests now send `opportify-sdk-java/<version>` instead of the OpenAPI Generator default.
+- The client was regenerated with OpenAPI Generator 7.28.0 (was 7.12.0). Method names and signatures are unchanged; parameters now carry `@Nonnull`/`@Nullable` annotations.
+
+### Upgrading to 0.7.0
+
+TLS certificate and hostname verification can no longer be turned off. `ApiClient.setVerifyingSsl(false)` now throws `UnsupportedOperationException`; `setVerifyingSsl(true)` still works. To reach a host that uses a private or self-signed CA (for example behind a corporate proxy), pass that CA to `ApiClient.setSslCaCert(InputStream)` instead.
+
+## API Reference
+
+All URIs are relative to `https://api.opportify.ai/insights/v1`.
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
@@ -164,9 +262,9 @@ Class | Method | HTTP request | Description
 *IpInsightsApi* | [**getIpBatchStatus**](docs/IpInsightsApi.md#getIpBatchStatus) | **GET** /ip/batch/{jobId} | Get IP Batch Status
 
 
-## Documentation for Models
+### Models
 
- - [AbuseContact](docs/AbuseContact.md)
+- [AbuseContact](docs/AbuseContact.md)
  - [AddressSignals](docs/AddressSignals.md)
  - [AdminContact](docs/AdminContact.md)
  - [AnalyzeEmail200Response](docs/AnalyzeEmail200Response.md)
@@ -180,18 +278,13 @@ Class | Method | HTTP request | Description
  - [Asn](docs/Asn.md)
  - [BatchAnalyzeEmails202Response](docs/BatchAnalyzeEmails202Response.md)
  - [BatchAnalyzeEmails400Response](docs/BatchAnalyzeEmails400Response.md)
- - [BatchAnalyzeEmails401Response](docs/BatchAnalyzeEmails401Response.md)
- - [BatchAnalyzeEmails402Response](docs/BatchAnalyzeEmails402Response.md)
- - [BatchAnalyzeEmails403Response](docs/BatchAnalyzeEmails403Response.md)
- - [BatchAnalyzeEmails413Response](docs/BatchAnalyzeEmails413Response.md)
- - [BatchAnalyzeEmails429Response](docs/BatchAnalyzeEmails429Response.md)
  - [BatchAnalyzeEmailsRequest](docs/BatchAnalyzeEmailsRequest.md)
  - [BatchAnalyzeIps202Response](docs/BatchAnalyzeIps202Response.md)
- - [BatchAnalyzeIps400Response](docs/BatchAnalyzeIps400Response.md)
  - [BatchAnalyzeIpsRequest](docs/BatchAnalyzeIpsRequest.md)
  - [BlockListed](docs/BlockListed.md)
  - [CreateEmailBatchExport400Response](docs/CreateEmailBatchExport400Response.md)
  - [CreateEmailBatchExport400ResponseOneOf](docs/CreateEmailBatchExport400ResponseOneOf.md)
+ - [CreateEmailBatchExport400ResponseOneOf1](docs/CreateEmailBatchExport400ResponseOneOf1.md)
  - [CreateEmailBatchExport403Response](docs/CreateEmailBatchExport403Response.md)
  - [CreateEmailBatchExport404Response](docs/CreateEmailBatchExport404Response.md)
  - [CreateEmailBatchExport409Response](docs/CreateEmailBatchExport409Response.md)
@@ -230,25 +323,6 @@ Class | Method | HTTP request | Description
  - [TrustedProvider](docs/TrustedProvider.md)
  - [Whois](docs/Whois.md)
 
+## Development
 
-<a id="documentation-for-authorization"></a>
-## Documentation for Authorization
-
-
-Authentication schemes defined for the API:
-<a id="opportifyToken"></a>
-### opportifyToken
-
-- **Type**: API key
-- **API key parameter name**: x-opportify-token
-- **Location**: HTTP header
-
-
-## Recommendation
-
-It's recommended to create an instance of `ApiClient` per thread in a multithreaded environment to avoid any potential issues.
-
-## Author
-
-
-
+See [DEVELOPMENT.md](DEVELOPMENT.md) for building, testing, regenerating the client from the OpenAPI specification, and releasing.

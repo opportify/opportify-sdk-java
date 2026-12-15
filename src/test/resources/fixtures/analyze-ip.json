@@ -1,0 +1,132 @@
+{
+  "ipAddress": "192.168.0.1",
+  "ipAddressNumber": 3232235521,
+  "ipType": "IPv4",
+  "ipCidr": "192.168.0.0/24",
+  "connectionType": "wired",
+  "hostReverse": "10.184.114.89.rev.providerhost.com",
+  "geo": {
+    "continent": "North America",
+    "countryCode": "US",
+    "countryName": "United States of America",
+    "countryShortName": "United States",
+    "city": "San Francisco",
+    "currencyCode": "USD",
+    "domainExtension": ".com",
+    "languages": "en-US, es-US, es",
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "postalCode": "94105",
+    "phoneIntCode": "1",
+    "region": "California",
+    "timezone": "America/Los_Angeles"
+  },
+  "whois": {
+    "rir": "ARIN",
+    "asn": {
+      "asnId": "15169",
+      "asName": "GOOGLE",
+      "descr": [
+        "Google LLC",
+        "Mountain View, CA"
+      ],
+      "email": [
+        "asn-email@somedomain.com"
+      ]
+    },
+    "organization": {
+      "orgId": "GOOGL",
+      "orgName": "Google LLC",
+      "orgType": "ISP",
+      "descr": [
+        "Leading internet provider",
+        "Mountain View, CA"
+      ],
+      "address": [
+        "1600 Amphitheatre Parkway"
+      ],
+      "country": "US",
+      "phone": [
+        "+1-800-555-1234"
+      ],
+      "fax": [
+        "+1-800-555-5678"
+      ],
+      "email": [
+        "support@organization.com"
+      ]
+    },
+    "abuseContact": {
+      "contactId": "ABUSE123",
+      "contactType": "abuse",
+      "name": "Abuse Desk",
+      "address": [
+        "123 Abuse St, Suite 100"
+      ],
+      "phone": [
+        "+1-800-ABUSE-123"
+      ],
+      "fax": [
+        "+1-800-ABUSE-456"
+      ],
+      "email": [
+        "abuse@organization.com"
+      ]
+    },
+    "adminContact": {
+      "contactId": "ADMIN123",
+      "contactType": "admin",
+      "name": "Admin Desk",
+      "address": [
+        "456 Admin Lane"
+      ],
+      "phone": [
+        "+1-800-ADMIN-123"
+      ],
+      "fax": [
+        "+1-800-ADMIN-456"
+      ],
+      "email": [
+        "admin@organization.com"
+      ]
+    },
+    "techContact": {
+      "contactId": "TECH123",
+      "contactType": "tech",
+      "name": "Tech Desk",
+      "address": [
+        "456 Tech Lane"
+      ],
+      "phone": [
+        "+1-800-TECH-123"
+      ],
+      "fax": [
+        "+1-800-TECH-456"
+      ],
+      "email": [
+        "tech@organization.com"
+      ]
+    }
+  },
+  "trustedProvider": {
+    "isKnownProvider": true,
+    "provider": "ZScaler",
+    "providerType": "ZTNA",
+    "description": "Zero Trust Network Access for Enterprises"
+  },
+  "blocklisted": {
+    "isBlockListed": false,
+    "sources": 0,
+    "activeReports": 0,
+    "lastDetected": "2022-01-01T12:00:00Z"
+  },
+  "riskReport": {
+    "score": 850,
+    "level": "highest",
+    "baseAnalysis": [
+      "ip-blocklisted",
+      "no-reverse-dns",
+      "cloud-hosting"
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 # AddressSignals
 
-Local-part parsing insights produced during analysis. The service always returns this payload; when a specific signal is unavailable, the corresponding value falls back to `false` or an empty string.  When `isNoReply` is `true`, the risk engine enforces a minimum `high` risk level and appends `noreply-detected` to `riskReport.baseAnalysis`. 
+Local-part parsing insights produced during analysis. The service always returns this payload; when a specific signal is unavailable, the corresponding value falls back to `false` or an empty string.  When `isNoReply` is `true`, the address is never scored as low risk, and `noreply-detected` is appended to `riskReport.baseAnalysis`. 
 
 ## Properties
 

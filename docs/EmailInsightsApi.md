@@ -17,7 +17,7 @@ All URIs are relative to *https://api.opportify.ai/insights/v1*
 
 Analyze Email
 
-The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **AI risk reporting:** Returns a normalized 200–1000 score with the top weighted reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
+The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **Risk reporting:** Returns an explainable 200–1000 score with reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate multiple API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
 
 ### Example
 ```java
@@ -80,7 +80,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | Email validation successful. |  -  |
 | **400** | Bad Request. Either the request is improperly formatted, or the email is invalid. |  -  |
-| **403** | Forbidden. Authorization errors from the API. |  -  |
+| **403** | Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. |  -  |
 | **500** | Internal server error. |  -  |
 
 <a id="batchAnalyzeEmails"></a>
@@ -89,7 +89,7 @@ public class Example {
 
 Batch Analyze Emails
 
-The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 3MB 
+The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 5MB for JSON and text bodies. File uploads (multipart) are   limited to about 3.5MB per file. - Requests over the limit are normally rejected with &#x60;400&#x60; and &#x60;errorCode&#x60; &#x60;INVALID_DATA&#x60;.   Very large requests may be rejected earlier with &#x60;413&#x60;. 
 
 ### Example
 ```java
@@ -151,12 +151,8 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **202** | Batch job accepted for processing. |  -  |
-| **400** | Bad Request. Either the request is improperly formatted, or contains invalid data. |  -  |
-| **401** | Unauthorized. Invalid or missing authentication token. |  -  |
-| **402** | Plan limitations or quota exceeded. |  -  |
-| **403** | Forbidden. Authorization errors from the API. |  -  |
-| **413** | Payload Too Large. The request exceeds the 3MB size limit. |  -  |
-| **429** | Too Many Requests. Rate limit exceeded. |  -  |
+| **400** | Bad Request. Either the request is improperly formatted, or contains invalid data. A payload over the size limit also returns INVALID_DATA, with a message like \&quot;Payload size (5.33 MB) exceeds maximum allowed (5.00 MB)\&quot;. |  -  |
+| **403** | Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. |  -  |
 | **500** | Internal server error. |  -  |
 
 <a id="createEmailBatchExport"></a>
@@ -376,10 +372,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successfully retrieved batch job status. |  -  |
-| **401** | Unauthorized. Invalid or missing authentication token. |  -  |
-| **402** | Plan limitations or quota exceeded. |  -  |
-| **403** | Forbidden. Authorization errors from the API. |  -  |
+| **403** | Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. |  -  |
 | **404** | Job not found. The specified jobId doesn&#39;t exist or has expired. |  -  |
-| **429** | Too Many Requests. Rate limit exceeded. |  -  |
 | **500** | Internal server error. |  -  |
 
