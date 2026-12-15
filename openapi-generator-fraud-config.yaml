@@ -1,5 +1,5 @@
 # OpenAPI Generator settings for the Fraud Protection API client (openapi-fraud-intel.yml),
-# generated into src/main/java/ai/opportify/client/fraud and docs/fraud. It has its own
+# generated into src/main/java/ai/opportify/client/fraud. It has its own
 # packages and ApiClient so its models cannot clash with the Insights ones.
 #
 # Run scripts/generate.sh instead of calling the generator by hand: it pins the generator

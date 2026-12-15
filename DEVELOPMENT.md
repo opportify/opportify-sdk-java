@@ -7,7 +7,6 @@
 | `src/main/java/ai/opportify/sdk/` | `FraudProtection`, `EmailInsights`, `IpInsights`, `OpportifyException`: the simple entry points | by hand |
 | `src/main/java/ai/opportify/client/` (except `fraud/`) | Insights API client, API classes and models, generated from `openapi-insights.yml` | generated, never edit by hand |
 | `src/main/java/ai/opportify/client/fraud/` | Fraud Protection API client, API class and models, generated from `openapi-fraud-intel.yml` | generated, never edit by hand |
-| `docs/`, `docs/fraud/` | Reference pages for the generated Insights and Fraud Protection classes | generated |
 | `src/test/` | Tests for the wrapper and for the TLS hardening in both `ApiClient`s | by hand |
 | `openapi-generator-config.yaml`, `openapi-generator-fraud-config.yaml` | Generator settings for each API: packages, Maven coordinates, metadata, type mappings | by hand |
 | `.openapi-generator-ignore` | Files the generator must not create or overwrite | by hand |
@@ -43,8 +42,8 @@ The SDK wraps two generated clients, one per OpenAPI specification:
 
 | Specification | Server | Generated into |
 |---|---|---|
-| `openapi-insights.yml` (Email Insights, IP Insights) | `https://api.opportify.ai/insights/v1` | `ai.opportify.client`, `docs/` |
-| `openapi-fraud-intel.yml` (Fraud Protection) | `https://api.opportify.ai/intel/v1` | `ai.opportify.client.fraud`, `docs/fraud/` |
+| `openapi-insights.yml` (Email Insights, IP Insights) | `https://api.opportify.ai/insights/v1` | `ai.opportify.client` |
+| `openapi-fraud-intel.yml` (Fraud Protection) | `https://api.opportify.ai/intel/v1` | `ai.opportify.client.fraud` |
 
 The Fraud Protection client has its own packages and `ApiClient`, so models that both specifications define (such as `Geo` or `RiskReportEmail`) cannot clash. To regenerate both:
 
@@ -55,9 +54,9 @@ scripts/generate.sh path/to/openapi-insights.yml path/to/openapi-fraud-intel.yml
 The script:
 
 1. checks that the installed OpenAPI Generator is the pinned version (7.28.0);
-2. deletes `src/main/java/ai/opportify/client` and `docs/`, so models removed from a specification do not linger;
+2. deletes `src/main/java/ai/opportify/client`, so models removed from a specification do not linger;
 3. generates the Insights client in place with `openapi-generator-config.yaml`;
-4. generates the Fraud Protection client in a temporary folder with `openapi-generator-fraud-config.yaml` and copies only its sources and docs into the project;
+4. generates the Fraud Protection client in a temporary folder with `openapi-generator-fraud-config.yaml` and copies only its sources into the project;
 5. removes imports of models the generator referenced but did not create (multipart-only request schemas);
 6. applies every patch in `scripts/patches/`.
 
@@ -67,19 +66,19 @@ The two config files differ only in their packages. They set the Maven coordinat
 openapi-generator generate -c openapi-generator-config.yaml -i openapi-insights.yml -o .
 ```
 
-and for the Fraud Protection client (then copy `src/main/java/ai/opportify/client/fraud` and `docs/*.md` into `docs/fraud/`):
+and for the Fraud Protection client (then copy its `src/main/java/ai/opportify/client/fraud` into the project):
 
 ```shell
 openapi-generator generate -c openapi-generator-fraud-config.yaml -i openapi-fraud-intel.yml -o /tmp/fraud-intel
 ```
 
-`.openapi-generator-ignore` keeps the generator away from `pom.xml`, `README.md`, `.github/`, `src/test/`, and stops it from adding Gradle, sbt, Android, Travis and `git_push.sh` files that this project does not use.
+`.openapi-generator-ignore` keeps the generator away from `pom.xml`, `README.md`, `.gitignore`, `.github/`, `src/test/`, and stops it from adding Markdown docs (`docs/`), Gradle, sbt, Android, Travis and `git_push.sh` files that this project does not use. The reference documentation is the Javadoc, published with every release and browsable on javadoc.io.
 
 After regenerating:
 
 1. Review the diff. Look for added, removed or changed models and endpoints.
 2. If an API gained endpoints, add matching methods to `FraudProtection`, `EmailInsights` or `IpInsights`, with tests.
-3. Update the endpoint and model lists in the README's *API Reference* from the generated output if they changed.
+3. If endpoints changed, update the table in the README's *API Reference*.
 4. Bump the version (see below) and run `mvn -B verify`.
 
 ### Local patches

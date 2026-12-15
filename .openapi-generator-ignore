@@ -4,6 +4,10 @@
 # Maintained by hand: release profile, metadata, upgrade notes, wrapper docs
 pom.xml
 README.md
+.gitignore
+
+# Generated Markdown reference: the javadoc jar on Maven Central covers it
+docs/**
 
 # Our own CI workflows
 .github/**

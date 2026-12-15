@@ -1,5 +1,5 @@
 # OpenAPI Generator settings for the Insights API client (openapi-insights.yml), generated
-# into src/main/java/ai/opportify/client and docs/. The Fraud Protection client has its own
+# into src/main/java/ai/opportify/client. The Fraud Protection client has its own
 # file, openapi-generator-fraud-config.yaml.
 #
 # Run scripts/generate.sh instead of calling the generator by hand: it pins the generator

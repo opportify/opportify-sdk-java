@@ -235,7 +235,7 @@ try {
 
 | `getErrorCode()` | Meaning |
 |---|---|
-| An API code such as `INVALID_EMAIL`, `INVALID_TOKEN`, `QUOTA_EXCEEDED`, `TOO_MANY_REQUESTS` | The API rejected the request. See the error models in the [API reference](#api-reference). |
+| An API code such as `INVALID_EMAIL`, `INVALID_TOKEN`, `QUOTA_EXCEEDED`, `TOO_MANY_REQUESTS` | The API rejected the request. See the [API Reference](#api-reference). |
 | `HTTP_<status>` | The response had no `errorCode`. The message is the response body. |
 | `REQUEST_ERROR` | No response was received (network error, timeout). `getStatusCode()` is `0` and the cause is attached. |
 | `INVALID_RESPONSE` | A response arrived but did not match the API specification. |
@@ -310,133 +310,16 @@ TLS certificate and hostname verification can no longer be turned off. `ApiClien
 
 ## API Reference
 
-### Insights API
+- **Java API (Javadoc):** every class in this SDK, including the generated models, is documented at [javadoc.io/doc/ai.opportify/opportify-sdk-java](https://javadoc.io/doc/ai.opportify/opportify-sdk-java). The same Javadoc ships as `opportify-sdk-java-<version>-javadoc.jar` on Maven Central.
+- **REST API:** request fields, response fields and error codes are described in the [Opportify API reference](https://www.opportify.ai/docs/api-reference?utm_source=opportify-sdk-java&utm_medium=readme&utm_campaign=developer-ecosystem).
 
-All URIs are relative to `https://api.opportify.ai/insights/v1`. Generated classes are in `ai.opportify.client`.
+| Class | Base URL | Endpoints |
+|---|---|---|
+| `FraudProtection` | `https://api.opportify.ai/intel/v1` | `POST /fraud/analyze` (`analyze`) |
+| `EmailInsights` | `https://api.opportify.ai/insights/v1` | `POST /email/analyze` (`analyze`), `POST /email/batch` (`batchAnalyze`, `batchAnalyzeText`, `batchAnalyzeFile`), `GET /email/batch/{jobId}` (`getBatchStatus`), `POST /email/batch/{jobId}/exports` (`createBatchExport`), `GET /email/batch/{jobId}/exports/{exportId}` (`getBatchExportStatus`) |
+| `IpInsights` | `https://api.opportify.ai/insights/v1` | The same endpoints under `/ip/...` instead of `/email/...`, with the same method names |
 
-Class | Method | HTTP request | Description
------------- | ------------- | ------------- | -------------
-*EmailInsightsApi* | [**analyzeEmail**](docs/EmailInsightsApi.md#analyzeEmail) | **POST** /email/analyze | Analyze Email
-*EmailInsightsApi* | [**batchAnalyzeEmails**](docs/EmailInsightsApi.md#batchAnalyzeEmails) | **POST** /email/batch | Batch Analyze Emails
-*EmailInsightsApi* | [**createEmailBatchExport**](docs/EmailInsightsApi.md#createEmailBatchExport) | **POST** /email/batch/{jobId}/exports | Create Email Batch Export
-*EmailInsightsApi* | [**getEmailBatchExportStatus**](docs/EmailInsightsApi.md#getEmailBatchExportStatus) | **GET** /email/batch/{jobId}/exports/{exportId} | Get Email Batch Export Status
-*EmailInsightsApi* | [**getEmailBatchStatus**](docs/EmailInsightsApi.md#getEmailBatchStatus) | **GET** /email/batch/{jobId} | Get Email Batch Status
-*IpInsightsApi* | [**analyzeIp**](docs/IpInsightsApi.md#analyzeIp) | **POST** /ip/analyze | Analyze IP
-*IpInsightsApi* | [**batchAnalyzeIps**](docs/IpInsightsApi.md#batchAnalyzeIps) | **POST** /ip/batch | Batch Analyze IPs
-*IpInsightsApi* | [**createIpBatchExport**](docs/IpInsightsApi.md#createIpBatchExport) | **POST** /ip/batch/{jobId}/exports | Create IP Batch Export
-*IpInsightsApi* | [**getIpBatchExportStatus**](docs/IpInsightsApi.md#getIpBatchExportStatus) | **GET** /ip/batch/{jobId}/exports/{exportId} | Get IP Batch Export Status
-*IpInsightsApi* | [**getIpBatchStatus**](docs/IpInsightsApi.md#getIpBatchStatus) | **GET** /ip/batch/{jobId} | Get IP Batch Status
-
-
-#### Insights models
-
-- [AbuseContact](docs/AbuseContact.md)
- - [AddressSignals](docs/AddressSignals.md)
- - [AdminContact](docs/AdminContact.md)
- - [AnalyzeEmail200Response](docs/AnalyzeEmail200Response.md)
- - [AnalyzeEmail400Response](docs/AnalyzeEmail400Response.md)
- - [AnalyzeEmail403Response](docs/AnalyzeEmail403Response.md)
- - [AnalyzeEmail500Response](docs/AnalyzeEmail500Response.md)
- - [AnalyzeEmailRequest](docs/AnalyzeEmailRequest.md)
- - [AnalyzeIp200Response](docs/AnalyzeIp200Response.md)
- - [AnalyzeIp400Response](docs/AnalyzeIp400Response.md)
- - [AnalyzeIpRequest](docs/AnalyzeIpRequest.md)
- - [Asn](docs/Asn.md)
- - [BatchAnalyzeEmails202Response](docs/BatchAnalyzeEmails202Response.md)
- - [BatchAnalyzeEmails400Response](docs/BatchAnalyzeEmails400Response.md)
- - [BatchAnalyzeEmailsRequest](docs/BatchAnalyzeEmailsRequest.md)
- - [BatchAnalyzeIps202Response](docs/BatchAnalyzeIps202Response.md)
- - [BatchAnalyzeIpsRequest](docs/BatchAnalyzeIpsRequest.md)
- - [BlockListed](docs/BlockListed.md)
- - [CreateEmailBatchExport400Response](docs/CreateEmailBatchExport400Response.md)
- - [CreateEmailBatchExport400ResponseOneOf](docs/CreateEmailBatchExport400ResponseOneOf.md)
- - [CreateEmailBatchExport400ResponseOneOf1](docs/CreateEmailBatchExport400ResponseOneOf1.md)
- - [CreateEmailBatchExport403Response](docs/CreateEmailBatchExport403Response.md)
- - [CreateEmailBatchExport404Response](docs/CreateEmailBatchExport404Response.md)
- - [CreateEmailBatchExport409Response](docs/CreateEmailBatchExport409Response.md)
- - [EXPORTNOTFOUND](docs/EXPORTNOTFOUND.md)
- - [EmailDNS](docs/EmailDNS.md)
- - [EmailDomain](docs/EmailDomain.md)
- - [ExportCreatedResponse](docs/ExportCreatedResponse.md)
- - [ExportFilter](docs/ExportFilter.md)
- - [ExportRequest](docs/ExportRequest.md)
- - [ExportStatusResponse](docs/ExportStatusResponse.md)
- - [FORBIDDEN](docs/FORBIDDEN.md)
- - [Geo](docs/Geo.md)
- - [GetEmailBatchExportStatus400Response](docs/GetEmailBatchExportStatus400Response.md)
- - [GetEmailBatchExportStatus404Response](docs/GetEmailBatchExportStatus404Response.md)
- - [GetEmailBatchStatus200Response](docs/GetEmailBatchStatus200Response.md)
- - [GetEmailBatchStatus200ResponseDownloadUrls](docs/GetEmailBatchStatus200ResponseDownloadUrls.md)
- - [GetEmailBatchStatus404Response](docs/GetEmailBatchStatus404Response.md)
- - [GetIpBatchStatus200Response](docs/GetIpBatchStatus200Response.md)
- - [INTERNALERROR](docs/INTERNALERROR.md)
- - [INVALIDDATA](docs/INVALIDDATA.md)
- - [INVALIDEMAIL](docs/INVALIDEMAIL.md)
- - [INVALIDPLAN](docs/INVALIDPLAN.md)
- - [INVALIDTOKEN](docs/INVALIDTOKEN.md)
- - [IPVALIDATIONFAILED](docs/IPVALIDATIONFAILED.md)
- - [JOBNOTFOUND](docs/JOBNOTFOUND.md)
- - [JOBNOTREADY](docs/JOBNOTREADY.md)
- - [MALFORMEDREQUEST](docs/MALFORMEDREQUEST.md)
- - [MANIFESTNOTAVAILABLE](docs/MANIFESTNOTAVAILABLE.md)
- - [NOTFOUND](docs/NOTFOUND.md)
- - [Organization](docs/Organization.md)
- - [QUOTAEXCEEDED](docs/QUOTAEXCEEDED.md)
- - [RiskReportEmail](docs/RiskReportEmail.md)
- - [RiskReportIp](docs/RiskReportIp.md)
- - [TOOMANYREQUESTS](docs/TOOMANYREQUESTS.md)
- - [TechContact](docs/TechContact.md)
- - [TrustedProvider](docs/TrustedProvider.md)
- - [Whois](docs/Whois.md)
-
-### Fraud Protection API
-
-All URIs are relative to `https://api.opportify.ai/intel/v1`. Generated classes are in `ai.opportify.client.fraud`.
-
-Class | Method | HTTP request | Description
------------- | ------------- | ------------- | -------------
-*FraudProtectionApi* | [**analyzeFraud**](docs/fraud/FraudProtectionApi.md#analyzeFraud) | **POST** /fraud/analyze | Analyze
-
-#### Fraud Protection models
-
-- [AbuseContact](docs/fraud/AbuseContact.md)
- - [AddressSignals](docs/fraud/AddressSignals.md)
- - [AdminContact](docs/fraud/AdminContact.md)
- - [AnalyzeFraud200Response](docs/fraud/AnalyzeFraud200Response.md)
- - [AnalyzeFraud200ResponseSources](docs/fraud/AnalyzeFraud200ResponseSources.md)
- - [AnalyzeFraud200ResponseSourcesContent](docs/fraud/AnalyzeFraud200ResponseSourcesContent.md)
- - [AnalyzeFraud200ResponseSourcesEmail](docs/fraud/AnalyzeFraud200ResponseSourcesEmail.md)
- - [AnalyzeFraud200ResponseSourcesGeo](docs/fraud/AnalyzeFraud200ResponseSourcesGeo.md)
- - [AnalyzeFraud200ResponseSourcesGeoSignals](docs/fraud/AnalyzeFraud200ResponseSourcesGeoSignals.md)
- - [AnalyzeFraud200ResponseSourcesIp](docs/fraud/AnalyzeFraud200ResponseSourcesIp.md)
- - [AnalyzeFraud200ResponseSourcesSession](docs/fraud/AnalyzeFraud200ResponseSourcesSession.md)
- - [AnalyzeFraud200ResponseSourcesVelocity](docs/fraud/AnalyzeFraud200ResponseSourcesVelocity.md)
- - [AnalyzeFraud400Response](docs/fraud/AnalyzeFraud400Response.md)
- - [AnalyzeFraud402Response](docs/fraud/AnalyzeFraud402Response.md)
- - [AnalyzeFraud403Response](docs/fraud/AnalyzeFraud403Response.md)
- - [AnalyzeFraud429Response](docs/fraud/AnalyzeFraud429Response.md)
- - [AnalyzeFraud500Response](docs/fraud/AnalyzeFraud500Response.md)
- - [AnalyzeFraud502Response](docs/fraud/AnalyzeFraud502Response.md)
- - [AnalyzeFraud504Response](docs/fraud/AnalyzeFraud504Response.md)
- - [AnalyzeFraudRequest](docs/fraud/AnalyzeFraudRequest.md)
- - [Asn](docs/fraud/Asn.md)
- - [BlockListed](docs/fraud/BlockListed.md)
- - [EmailDNS](docs/fraud/EmailDNS.md)
- - [EmailDomain](docs/fraud/EmailDomain.md)
- - [FORBIDDEN](docs/fraud/FORBIDDEN.md)
- - [FraudAnalyzeContentSection](docs/fraud/FraudAnalyzeContentSection.md)
- - [FraudAnalyzeSessionDetectionsInner](docs/fraud/FraudAnalyzeSessionDetectionsInner.md)
- - [FraudVelocityWindow](docs/fraud/FraudVelocityWindow.md)
- - [Geo](docs/fraud/Geo.md)
- - [INVALIDPLAN](docs/fraud/INVALIDPLAN.md)
- - [INVALIDTOKEN](docs/fraud/INVALIDTOKEN.md)
- - [Organization](docs/fraud/Organization.md)
- - [RiskReport](docs/fraud/RiskReport.md)
- - [RiskReportEmail](docs/fraud/RiskReportEmail.md)
- - [RiskReportIp](docs/fraud/RiskReportIp.md)
- - [TechContact](docs/fraud/TechContact.md)
- - [TrustedProvider](docs/fraud/TrustedProvider.md)
- - [Whois](docs/fraud/Whois.md)
+The generated clients behind them are `ai.opportify.client.api.EmailInsightsApi`, `ai.opportify.client.api.IpInsightsApi` and `ai.opportify.client.fraud.api.FraudProtectionApi`.
 
 ## Development
 

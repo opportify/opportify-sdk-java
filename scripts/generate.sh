@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Regenerates the OpenAPI clients and their reference docs, then re-applies the local
-# patches in scripts/patches:
-#   - Insights API (openapi-insights.yml)          -> src/main/java/ai/opportify/client, docs/
-#   - Fraud Protection API (openapi-fraud-intel.yml) -> src/main/java/ai/opportify/client/fraud, docs/fraud/
+# Regenerates the OpenAPI clients, then re-applies the local patches in scripts/patches:
+#   - Insights API (openapi-insights.yml)            -> src/main/java/ai/opportify/client
+#   - Fraud Protection API (openapi-fraud-intel.yml) -> src/main/java/ai/opportify/client/fraud
 #
 # Usage: scripts/generate.sh <openapi-insights.yml> <openapi-fraud-intel.yml>
 #        (paths or URLs)
@@ -35,7 +34,7 @@ fi
 
 # Remove generated output first so models dropped from a spec do not linger.
 # The hand-written wrapper lives in ai/opportify/sdk and is not touched.
-rm -rf src/main/java/ai/opportify/client docs
+rm -rf src/main/java/ai/opportify/client
 
 # Insights API, generated in place. .openapi-generator-ignore keeps the generator
 # away from the files we maintain by hand.
@@ -44,8 +43,8 @@ openapi-generator generate \
   --input-spec "$INSIGHTS_SPEC" \
   --output .
 
-# Fraud Protection API, generated in a scratch folder: only its sources and docs are
-# kept, because its project files (pom.xml, README.md, ...) would clash with ours.
+# Fraud Protection API, generated in a scratch folder: only its sources are kept,
+# because its project files (pom.xml, README.md, ...) would clash with ours.
 FRAUD_OUT="$(mktemp -d)"
 trap 'rm -rf "$FRAUD_OUT"' EXIT
 openapi-generator generate \
@@ -53,8 +52,6 @@ openapi-generator generate \
   --input-spec "$FRAUD_SPEC" \
   --output "$FRAUD_OUT"
 cp -R "$FRAUD_OUT/src/main/java/ai/opportify/client/fraud" src/main/java/ai/opportify/client/fraud
-mkdir -p docs/fraud
-cp "$FRAUD_OUT"/docs/*.md docs/fraud/
 
 # openapi-generator 7.28.0 imports models for multipart-only request schemas
 # (for example BatchAnalyzeEmailsRequest1) without generating them, because form
