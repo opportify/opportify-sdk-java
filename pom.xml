@@ -140,7 +140,19 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.3</version>
+                <version>3.12.0</version>
+                <dependencies>
+                    <!-- plexus-archiver 4.10.3+ bounds the in-memory buffers it uses while
+                         zipping in parallel (codehaus-plexus/plexus-archiver#390). The 4.10.0
+                         bundled with the plugin doubles them per file, and building the
+                         javadoc jar ran out of heap on GitHub runners ("Java heap space",
+                         "Retried waiting for GCLocker too often"). -->
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-archiver</artifactId>
+                        <version>4.10.4</version>
+                    </dependency>
+                </dependencies>
                 <executions>
                     <execution>
                         <id>attach-javadocs</id>
@@ -163,7 +175,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.0</version>
+                <!-- 3.4.0 ships plexus-archiver 4.10.4 (see maven-javadoc-plugin above). -->
+                <version>3.4.0</version>
                 <executions>
                     <execution>
                         <id>attach-sources</id>

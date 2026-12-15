@@ -18,7 +18,7 @@
 ## Requirements
 
 - JDK 17 or 21 to build (the library itself targets Java 8)
-- Maven 3.9.x. The release build pins 3.9.16 (see `.github/scripts/install-maven.sh`); avoid Maven 3.10.0, which breaks the Central bundle.
+- Maven 3.9.11 or a later 3.9.x (maven-source-plugin 3.4.0 is built against 3.9.11). The release build pins 3.9.16 (see `.github/scripts/install-maven.sh`); avoid Maven 3.10.0, which breaks the Central bundle.
 - [OpenAPI Generator](https://openapi-generator.tech) CLI **7.28.0**, only to regenerate (`brew install openapi-generator`)
 
 ## Build and test
