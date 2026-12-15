@@ -106,21 +106,6 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- attach test jar -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.3.0</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>test-jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                </configuration>
-            </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -234,14 +219,22 @@
     </build>
 
     <profiles>
+        <!--
+            Release profile: signs every artifact and uploads them to Maven Central
+            (Sonatype Central Portal). Used by .github/workflows/publish.yml when a
+            GitHub release is published:  mvn -B -Prelease deploy
+            The signing passphrase is read from the MAVEN_GPG_PASSPHRASE env var and
+            the Central credentials from the "central" server in settings.xml, both
+            set up by actions/setup-java. Nothing secret lives in this file.
+        -->
         <profile>
-            <id>sign-artifacts</id>
+            <id>release</id>
             <build>
                 <plugins>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
-                        <version>3.2.1</version>
+                        <version>3.2.8</version>
                         <executions>
                             <execution>
                                 <id>sign-artifacts</id>
@@ -249,8 +242,30 @@
                                 <goals>
                                     <goal>sign</goal>
                                 </goals>
+                                <configuration>
+                                    <gpgArguments>
+                                        <arg>--pinentry-mode</arg>
+                                        <arg>loopback</arg>
+                                    </gpgArguments>
+                                </configuration>
                             </execution>
                         </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <!-- Release straight to Maven Central once validation passes, and
+                                 keep the build running until the version is live, so a green
+                                 workflow means the artifact can be downloaded. -->
+                            <autoPublish>true</autoPublish>
+                            <waitUntil>published</waitUntil>
+                            <waitMaxTime>3600</waitMaxTime>
+                            <deploymentName>${project.artifactId} ${project.version}</deploymentName>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>

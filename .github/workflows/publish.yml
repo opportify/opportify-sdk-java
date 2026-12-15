@@ -1,0 +1,215 @@
+name: Publish to Maven Central
+
+# Publishing the GitHub release drafted by Release Drafter is the whole release:
+# this workflow takes the version from the release tag (vX.Y.Z -> X.Y.Z), tests,
+# signs and uploads the SDK to Maven Central as ai.opportify:opportify-sdk-java,
+# waits until the version is live, then attaches the jars to the GitHub release.
+#
+# On pull requests that touch the build, it runs the same build as a dry run
+# (no signing, no upload) so a broken release setup is caught before merge.
+#
+# Maven Central versions are immutable: they can never be replaced or deleted.
+# The "Resolve version" step checks the tag before anything is sent. If the tag is
+# lower than the version in pom.xml, pom.xml wins and the release is moved to it.
+
+on:
+  release:
+    types: [published]
+  pull_request:
+    branches: [main]
+    paths:
+      - pom.xml
+      - .github/workflows/publish.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name || github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Maven 3.10.0 (the runner default) makes central-publishing-maven-plugin put
+  # local-repository files into the bundle, which Central rejects
+  # (apache/maven#13388). Twilio's Java SDK pins 3.9.x for the same reason.
+  MAVEN_VERSION: 3.9.16
+  ARTIFACT_PATH: ai/opportify/opportify-sdk-java
+
+jobs:
+  # Builds and tests without any publishing secret.
+  test:
+    name: Test (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        java: [ 17, 21 ]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Set up JDK
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: temurin
+          cache: maven
+      - name: Install Maven ${{ env.MAVEN_VERSION }}
+        run: .github/scripts/install-maven.sh
+      - name: Build and test
+        run: mvn -B -V --no-transfer-progress verify
+
+  # Pull requests only: build the exact Central bundle, without signing or uploading.
+  dry-run:
+    name: Release dry run
+    if: github.event_name == 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Set up JDK
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          java-version: 17
+          distribution: temurin
+          cache: maven
+          # The plugin needs a "central" server entry even when it skips the upload.
+          # The env vars stay unset here: this job has no credentials.
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+      - name: Install Maven ${{ env.MAVEN_VERSION }}
+        run: .github/scripts/install-maven.sh
+      - name: Build the Central bundle
+        run: mvn -B -V --no-transfer-progress -Prelease -DskipTests -Dgpg.skip -DskipUpload=true deploy
+      - name: Check bundle contents
+        run: |
+          bundle=target/central-publishing/central-bundle.zip
+          test -f "$bundle" || { echo "::error::Central bundle was not created"; exit 1; }
+          v=$(mvn -B -q org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate -Dexpression=project.version -DforceStdout)
+          unzip -l "$bundle"
+          for f in "$v.pom" "$v.jar" "$v-sources.jar" "$v-javadoc.jar"; do
+            unzip -l "$bundle" | grep -q "$ARTIFACT_PATH/$v/opportify-sdk-java-$f\$" \
+              || { echo "::error::Bundle is missing opportify-sdk-java-$f"; exit 1; }
+          done
+
+  publish:
+    name: Publish ${{ github.event.release.tag_name }}
+    if: github.event_name == 'release'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: maven-central
+      url: https://central.sonatype.com/artifact/ai.opportify/opportify-sdk-java/${{ steps.version.outputs.version }}
+    permissions:
+      contents: write # attach the jars to the release, and move it to the right tag if needed
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Set up JDK with Central credentials and signing key
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          java-version: 17
+          distribution: temurin
+          cache: maven
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: Install Maven ${{ env.MAVEN_VERSION }}
+        run: .github/scripts/install-maven.sh
+
+      - name: Resolve version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          RELEASE_ID: ${{ github.event.release.id }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+        run: |
+          VERSION="${TAG#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Release tag '$TAG' is not vX.Y.Z (or vX.Y.Z-suffix)."
+            exit 1
+          fi
+          POM_VERSION=$(mvn -B -q org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate -Dexpression=project.version -DforceStdout)
+          RELEASE_TAG="$TAG"
+
+          # Never publish below the version already in the code and docs: on Central a
+          # lower number would read as a downgrade forever. Release Drafter only knows
+          # published GitHub releases, so it can propose less than pom.xml (the first
+          # release, or after a regeneration PR bumped pom.xml). Then the version in
+          # pom.xml wins and the release is moved to that tag, with no manual step.
+          lowest=$(printf '%s\n%s\n' "$POM_VERSION" "$VERSION" | sort -V | head -n1)
+          if [ "$lowest" != "$POM_VERSION" ]; then
+            RELEASE_TAG="v$POM_VERSION"
+            echo "::warning::Tag $TAG is lower than pom.xml ($POM_VERSION): publishing $POM_VERSION and moving the release to $RELEASE_TAG."
+            args=(-f "tag_name=$RELEASE_TAG" -f "target_commitish=$GITHUB_SHA")
+            if [ "$RELEASE_NAME" = "$TAG" ] || [ -z "$RELEASE_NAME" ]; then
+              args+=(-f "name=$RELEASE_TAG")
+            fi
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" "${args[@]}" --silent
+            # Remove the lower tag the release was first published under (absent on a re-run).
+            if gh api "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" --silent 2>/dev/null; then
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" --silent
+            fi
+            VERSION="$POM_VERSION"
+          fi
+
+          status=$(curl -s -o /dev/null -w '%{http_code}' \
+            "https://repo1.maven.org/maven2/$ARTIFACT_PATH/$VERSION/opportify-sdk-java-$VERSION.pom")
+          if [ "$status" = "200" ]; then
+            echo "::error::$VERSION is already on Maven Central and cannot be published again. Publish a new release with a higher version."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "Publishing $VERSION as $RELEASE_TAG (pom.xml has $POM_VERSION)"
+
+      - name: Set project version
+        run: mvn -B -q org.codehaus.mojo:versions-maven-plugin:2.18.0:set -DnewVersion="${{ steps.version.outputs.version }}" -DgenerateBackupPoms=false
+
+      - name: Sign and publish to Maven Central
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+        run: mvn -B -V --no-transfer-progress -Prelease -DskipTests deploy
+
+      - name: Attach jars to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          cd target
+          # The deployed POM is not copied to target/, so attach the (versioned) pom.xml.
+          cp ../pom.xml "opportify-sdk-java-$VERSION.pom"
+          files=()
+          for f in "opportify-sdk-java-$VERSION".{jar,pom} "opportify-sdk-java-$VERSION"-{sources,javadoc}.jar; do
+            if [ -f "$f" ]; then files+=("$f"); fi
+            if [ -f "$f.asc" ]; then files+=("$f.asc"); fi
+          done
+          gh release upload "$TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+
+      - name: Summary
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          {
+            echo "### ai.opportify:opportify-sdk-java:$VERSION is on Maven Central"
+            echo
+            echo '```xml'
+            echo "<dependency>"
+            echo "  <groupId>ai.opportify</groupId>"
+            echo "  <artifactId>opportify-sdk-java</artifactId>"
+            echo "  <version>$VERSION</version>"
+            echo "</dependency>"
+            echo '```'
+            echo
+            echo "https://central.sonatype.com/artifact/ai.opportify/opportify-sdk-java/$VERSION"
+          } >> "$GITHUB_STEP_SUMMARY"

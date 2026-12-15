@@ -57,19 +57,7 @@ Building the API client library requires:
 
 ## Installation
 
-To install the API client library to your local Maven repository, simply execute:
-
-```shell
-mvn clean install
-```
-
-To deploy it to a remote Maven repository instead, configure the settings of the repository and execute:
-
-```shell
-mvn clean deploy
-```
-
-Refer to the [OSSRH Guide](http://central.sonatype.org/pages/ossrh-guide.html) for more information.
+The SDK is published on [Maven Central](https://central.sonatype.com/artifact/ai.opportify/opportify-sdk-java) as `ai.opportify:opportify-sdk-java`. Every [GitHub release](https://github.com/opportify/opportify-sdk-java/releases) has the same version there, and the release also carries the signed jars.
 
 ### Maven users
 

@@ -6,19 +6,11 @@ Building the API client library requires:
 
 ## Installation
 
-To install the API client library to your local Maven repository, simply execute:
+To install the API client library to your local Maven repository, run:
 
 ```shell
 mvn clean install
 ```
-
-To deploy it to a remote Maven repository instead, configure the settings of the repository and execute:
-
-```shell
-mvn clean deploy
-```
-
-Refer to the [OSSRH Guide](http://central.sonatype.org/pages/ossrh-guide.html) for more information.
 
 ### Maven users
 
@@ -164,5 +156,34 @@ It's recommended to create an instance of `ApiClient` per thread in a multithrea
 
 ## Author
 
+## Releasing
 
+Releases are fully automated, the same way as the Node.js and PHP SDKs:
 
+1. Merge pull requests into `main`. [Release Drafter](.github/workflows/main.yml) keeps a draft release up to date and picks the next version from the PR labels (`major`; `minor`/`feature`/`enhancement`; anything else is a patch).
+2. Publish the draft release on GitHub.
+3. [`publish.yml`](.github/workflows/publish.yml) does the rest:
+   - takes the version from the tag (`v1.2.3` → `1.2.3`) and sets it in the POM for the build;
+   - stops if the tag is not `vX.Y.Z[-suffix]` or if that version is already on Maven Central;
+   - if the tag is lower than the version in `pom.xml` (Release Drafter only counts published releases, so this happens on the first release or after a regeneration PR bumped `pom.xml`), publishes the `pom.xml` version instead and moves the release to that tag;
+   - tests, signs (GPG) and uploads to Maven Central through the Sonatype Central Portal (`mvn -Prelease deploy`), and waits until the version is live;
+   - attaches the jar, sources, javadoc, POM and signatures to the GitHub release.
+
+Maven Central versions are immutable: a published version can never be replaced or deleted. Ship a fix as a new version.
+
+If the workflow fails before the upload, fix the cause and re-run the failed job. If it fails after Central accepted the upload, do not re-run: check the deployment at https://central.sonatype.com/publishing/deployments.
+
+Pull requests that change `pom.xml` or `publish.yml` run a dry run that builds the Central bundle without signing or uploading.
+
+### One-off setup
+
+The workflow reads these GitHub Actions secrets (repository, organization or the `maven-central` environment):
+
+| Secret | What it is |
+|---|---|
+| `MAVEN_CENTRAL_USERNAME` | Central Portal user token, username part (central.sonatype.com → View Account → Generate User Token) |
+| `MAVEN_CENTRAL_PASSWORD` | Central Portal user token, password part |
+| `MAVEN_GPG_PRIVATE_KEY` | ASCII-armoured private key used to sign releases (`gpg --armor --export-secret-keys <KEY_ID>`) |
+| `MAVEN_GPG_PASSPHRASE` | Passphrase of that key |
+
+The `ai.opportify` namespace must be verified in the Central Portal (DNS TXT record on `opportify.ai`), and the public half of the signing key must be on a public key server (for example `gpg --keyserver keyserver.ubuntu.com --send-keys <KEY_ID>`).
