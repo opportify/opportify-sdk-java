@@ -1,0 +1,24 @@
+{
+  "jobId": "84d22c8b-2cb6-4606-bfb1-361244a097e4",
+  "exportId": "6f8d88ef-0896-4f69-90cd-7cc6ce5e6ddf",
+  "status": "COMPLETED",
+  "format": "csv",
+  "filters": [
+    {
+      "field": "riskReport.score",
+      "kind": "number-range",
+      "min": 400,
+      "max": 800
+    }
+  ],
+  "columns": [
+    "emailAddress",
+    "emailProvider",
+    "riskReport.score"
+  ],
+  "requestedAt": "2025-11-07T10:30:00.000Z",
+  "updatedAt": "2025-11-07T10:32:15.000Z",
+  "downloadUrl": "https://downloads.example.com/exports/export.csv",
+  "expiresAt": "2025-11-07T14:32:15.000Z",
+  "resultSizeBytes": 45120
+}
