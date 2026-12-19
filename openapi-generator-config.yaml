@@ -9,7 +9,7 @@ library: okhttp-gson
 additionalProperties:
   groupId: ai.opportify
   artifactId: opportify-sdk-java
-  artifactVersion: 0.8.0
+  artifactVersion: 1.0.0
   artifactUrl: https://github.com/opportify/opportify-sdk-java
   artifactDescription: "Official Opportify SDK for Java: Fraud Protection, Email Insights and IP Insights APIs for fraud prevention and security."
   invokerPackage: ai.opportify.client
@@ -24,7 +24,7 @@ additionalProperties:
   developerOrganizationUrl: https://www.opportify.ai
   licenseName: Unlicense
   licenseUrl: http://unlicense.org
-  httpUserAgent: opportify-sdk-java/0.8.0
+  httpUserAgent: opportify-sdk-java/1.0.0
   hideGenerationTimestamp: true
   # Accept response fields added to the API after this SDK was generated instead of
   # failing to parse the response. Unknown fields are kept in getAdditionalProperties().

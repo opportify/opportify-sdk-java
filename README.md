@@ -56,7 +56,7 @@ The SDK is published on [Maven Central](https://central.sonatype.com/artifact/ai
 <dependency>
   <groupId>ai.opportify</groupId>
   <artifactId>opportify-sdk-java</artifactId>
-  <version>0.8.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
@@ -68,7 +68,7 @@ repositories {
 }
 
 dependencies {
-    implementation "ai.opportify:opportify-sdk-java:0.8.0"
+    implementation "ai.opportify:opportify-sdk-java:1.0.0"
 }
 ```
 
@@ -294,7 +294,7 @@ try {
 
 ## Upgrading
 
-### Upgrading to 0.8.0
+### Upgrading to 1.0.0
 
 - **New: Fraud Protection.** `ai.opportify.sdk.FraudProtection` and a generated client in `ai.opportify.client.fraud` for `POST /fraud/analyze`.
 - **New:** `ai.opportify.sdk.EmailInsights`, `ai.opportify.sdk.IpInsights` and `OpportifyException`, a simpler way to call the Insights API (see [Getting Started](#getting-started)). The generated client in `ai.opportify.client` still works as before.

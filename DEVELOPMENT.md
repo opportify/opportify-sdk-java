@@ -100,7 +100,7 @@ Change `GENERATOR_VERSION` in `scripts/generate.sh`, regenerate, and compare the
 
 ## Versioning
 
-The version lives in `pom.xml` (`<version>`), both `openapi-generator-*config.yaml` files (`artifactVersion` and `httpUserAgent`) and the install snippets in `README.md`. Keep them in step. Before 1.0, use a minor bump for new endpoints or models and for breaking changes (and add an *Upgrading to X* note to the README), a patch bump otherwise.
+The version lives in `pom.xml` (`<version>`), both `openapi-generator-*config.yaml` files (`artifactVersion` and `httpUserAgent`) and the install snippets in `README.md`. The generated `ApiClient` and `Configuration` classes take it from the config files. Keep them all in step. Follow [semantic versioning](https://semver.org): a major bump for breaking changes (and add an *Upgrading to X* note to the README), a minor bump for new endpoints or models, a patch bump otherwise.
 
 ## Releasing
 
