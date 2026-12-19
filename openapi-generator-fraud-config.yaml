@@ -1,0 +1,38 @@
+# OpenAPI Generator settings for the Fraud Protection API client (openapi-fraud-intel.yml),
+# generated into src/main/java/ai/opportify/client/fraud. It has its own
+# packages and ApiClient so its models cannot clash with the Insights ones.
+#
+# Run scripts/generate.sh instead of calling the generator by hand: it pins the generator
+# version, cleans stale files and re-applies local patches. See DEVELOPMENT.md.
+generatorName: java
+library: okhttp-gson
+additionalProperties:
+  groupId: ai.opportify
+  artifactId: opportify-sdk-java
+  artifactVersion: 0.8.0
+  artifactUrl: https://github.com/opportify/opportify-sdk-java
+  artifactDescription: "Official Opportify SDK for Java: Fraud Protection, Email Insights and IP Insights APIs for fraud prevention and security."
+  invokerPackage: ai.opportify.client.fraud
+  apiPackage: ai.opportify.client.fraud.api
+  modelPackage: ai.opportify.client.fraud.model
+  scmConnection: scm:git:git://github.com/opportify/opportify-sdk-java.git
+  scmDeveloperConnection: scm:git:ssh://git@github.com/opportify/opportify-sdk-java.git
+  scmUrl: https://github.com/opportify/opportify-sdk-java
+  developerName: Opportify
+  developerEmail: support@opportify.ai
+  developerOrganization: Opportify
+  developerOrganizationUrl: https://www.opportify.ai
+  licenseName: Unlicense
+  licenseUrl: http://unlicense.org
+  httpUserAgent: opportify-sdk-java/0.8.0
+  hideGenerationTimestamp: true
+  # Accept response fields added to the API after this SDK was generated instead of
+  # failing to parse the response. Unknown fields are kept in getAdditionalProperties().
+  disallowAdditionalPropertiesIfNotPresent: false
+  # Leave list and map fields null until set, so unset options (for example export columns
+  # or formData) are omitted from requests instead of being sent as [] or {}.
+  containerDefaultToNull: true
+# The API sends timestamps as ISO-8601 strings. Keep them as String instead of
+# OffsetDateTime so callers are not tied to the generator's date parsing.
+typeMappings:
+  DateTime: String

@@ -1,12 +1,12 @@
 /*
  * Opportify Insights API
- * ## Overview  The **Opportify Insights API** provides access to a powerful and up-to-date platform. With advanced data warehousing and AI-driven capabilities, this API is designed to empower your business to make informed, data-driven decisions and effectively assess potential risks.  ### Base URL Use the following base URL for all API requests:  ```plaintext https://api.opportify.ai/insights/v1/<service>/<endpoint> ```  ### Features - [**Email Insights:**](/docs/api/api-reference/email-insights)   - Validate email syntax.   - Identify email types (free, disposable, private or unknown).   - Real time verifications:     - Reachable: Confirms if the email domain has valid MX DNS records using DNS lookup.     - Deliverable: Simulates an SMTP handshake to check if the email address exists and is deliverable.     - Catch-All: Detects if the domain accepts all emails (catch-all configuration).   - Intelligent Error Correction: Automatically corrects well-known misspelled email addresses.   - Risk Report: Provides an AI-driven normalized score (200-1000) to evaluate email risk, using predefined thresholds.      [Access Documentation >>](/docs/api/api-reference/email-insights)  - [**IP Insights:**](/docs/api/api-reference/ip-insights)   - Connection types: Detects connection types such as `wired`, `mobile`, `enterprise`, `satellite`, `VPN`, `cloud-provider`, `open-proxy`, or `Tor`.   - Geo location: Delivers detailed insights such as country, city, timezone, language preferences, and additional location-based information to enhance regional understanding.   - WHOIS: Provides main details including RIR, ASN, organization, and abuse/admin/technical contacts.   - Trusted Provider Recognition: Identifies if the IP is part of a known trusted provider (e.g., ZTNA - Zero Trust Network Access).   - Blocklist Reports: Retrieves up-to-date blocklist statuses, active reports, and the latest detections.   - Risk Report: Delivers an AI-driven normalized score (200-1000) to evaluate IP risk, supported by predefined thresholds.    [Access Documentation >>](/docs/api/api-reference/ip-insights)  ### Authentication & Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
+ * ## Overview  The **Opportify Insights API** provides access to a powerful and up-to-date platform. With advanced data warehousing and risk-intelligence capabilities, this API is designed to empower your business to make informed, data-driven decisions and effectively assess potential risks.  ### Base URL Use the following base URL for all API requests:  ```plaintext https://api.opportify.ai/insights/v1/<service>/<endpoint> ```  ### Features - [**Email Insights:**](/docs/api-reference/analyze-email)   - Validate email syntax.   - Identify email types (free, disposable, private or unknown).   - Real time verifications:     - Reachable: Confirms if the email domain has valid MX DNS records using DNS lookup.     - Deliverable: Simulates an SMTP handshake to check if the email address exists and is deliverable.     - Catch-All: Detects if the domain accepts all emails (catch-all configuration).   - Intelligent Error Correction: Automatically corrects well-known misspelled email addresses.   - Risk Report: Provides an explainable risk score (200-1000) to evaluate email risk, using predefined thresholds.      [Access Documentation >>](/docs/api-reference/analyze-email)  - [**IP Insights:**](/docs/api-reference/analyze-ip)   - Connection types: Detects connection types such as `wired`, `mobile`, `enterprise`, `satellite`, `vpn`, `cloud-provider`, `open-proxy`, or `tor`.   - Geo location: Delivers detailed insights such as country, city, timezone, language preferences, and additional location-based information to enhance regional understanding.   - WHOIS: Provides main details including RIR, ASN, organization, and abuse/admin/technical contacts.   - Trusted Provider Recognition: Identifies if the IP is part of a known trusted provider (e.g., ZTNA - Zero Trust Network Access).   - Blocklist Reports: Retrieves up-to-date blocklist statuses, active reports, and the latest detections.   - Risk Report: Delivers a risk score (200-1000) to evaluate IP risk, supported by predefined thresholds.    [Access Documentation >>](/docs/api-reference/analyze-ip)  ### Authentication & Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate multiple API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
  *
- * NOTE: This class is auto generated by OpenAPI Generator (https://www.opportify.ai).
- * https://www.opportify.ai
+ * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+ * https://openapi-generator.tech
  * Do not edit the class manually.
  */
 
@@ -34,11 +34,6 @@ import ai.opportify.client.model.AnalyzeEmail500Response;
 import ai.opportify.client.model.AnalyzeEmailRequest;
 import ai.opportify.client.model.BatchAnalyzeEmails202Response;
 import ai.opportify.client.model.BatchAnalyzeEmails400Response;
-import ai.opportify.client.model.BatchAnalyzeEmails401Response;
-import ai.opportify.client.model.BatchAnalyzeEmails402Response;
-import ai.opportify.client.model.BatchAnalyzeEmails403Response;
-import ai.opportify.client.model.BatchAnalyzeEmails413Response;
-import ai.opportify.client.model.BatchAnalyzeEmails429Response;
 import ai.opportify.client.model.BatchAnalyzeEmailsRequest;
 import ai.opportify.client.model.CreateEmailBatchExport400Response;
 import ai.opportify.client.model.CreateEmailBatchExport403Response;
@@ -107,11 +102,11 @@ public class EmailInsightsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Email validation successful. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or the email is invalid. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call analyzeEmailCall(AnalyzeEmailRequest analyzeEmailRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call analyzeEmailCall(@javax.annotation.Nonnull AnalyzeEmailRequest analyzeEmailRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -157,7 +152,7 @@ public class EmailInsightsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call analyzeEmailValidateBeforeCall(AnalyzeEmailRequest analyzeEmailRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call analyzeEmailValidateBeforeCall(@javax.annotation.Nonnull AnalyzeEmailRequest analyzeEmailRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'analyzeEmailRequest' is set
         if (analyzeEmailRequest == null) {
             throw new ApiException("Missing the required parameter 'analyzeEmailRequest' when calling analyzeEmail(Async)");
@@ -169,7 +164,7 @@ public class EmailInsightsApi {
 
     /**
      * Analyze Email
-     * The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **AI risk reporting:** Returns a normalized 200–1000 score with the top weighted reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
+     * The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **Risk reporting:** Returns an explainable 200–1000 score with reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate multiple API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
      * @param analyzeEmailRequest  (required)
      * @return AnalyzeEmail200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -179,18 +174,18 @@ public class EmailInsightsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Email validation successful. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or the email is invalid. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public AnalyzeEmail200Response analyzeEmail(AnalyzeEmailRequest analyzeEmailRequest) throws ApiException {
+    public AnalyzeEmail200Response analyzeEmail(@javax.annotation.Nonnull AnalyzeEmailRequest analyzeEmailRequest) throws ApiException {
         ApiResponse<AnalyzeEmail200Response> localVarResp = analyzeEmailWithHttpInfo(analyzeEmailRequest);
         return localVarResp.getData();
     }
 
     /**
      * Analyze Email
-     * The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **AI risk reporting:** Returns a normalized 200–1000 score with the top weighted reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
+     * The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **Risk reporting:** Returns an explainable 200–1000 score with reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate multiple API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
      * @param analyzeEmailRequest  (required)
      * @return ApiResponse&lt;AnalyzeEmail200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -200,11 +195,11 @@ public class EmailInsightsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Email validation successful. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or the email is invalid. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AnalyzeEmail200Response> analyzeEmailWithHttpInfo(AnalyzeEmailRequest analyzeEmailRequest) throws ApiException {
+    public ApiResponse<AnalyzeEmail200Response> analyzeEmailWithHttpInfo(@javax.annotation.Nonnull AnalyzeEmailRequest analyzeEmailRequest) throws ApiException {
         okhttp3.Call localVarCall = analyzeEmailValidateBeforeCall(analyzeEmailRequest, null);
         Type localVarReturnType = new TypeToken<AnalyzeEmail200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -212,7 +207,7 @@ public class EmailInsightsApi {
 
     /**
      * Analyze Email (asynchronously)
-     * The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **AI risk reporting:** Returns a normalized 200–1000 score with the top weighted reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
+     * The **Analyze Email** endpoint validates an email address and returns its deliverability status, provider details, and potential corrections. This endpoint is ideal for ensuring accurate email data before usage.  ### Features: - **Syntax intelligence:** Validates RFC compliance, normalizes casing, and suggests corrections for typo-prone domains. - **Provider &amp; classification:** Identifies the provider slug, detects private/free/disposable usage, and flags role or no-reply inboxes. - **Live deliverability checks:** Performs DNS reachability, SMTP handshakes, catch-all detection, and mailbox-full assessments in real time. - **Risk reporting:** Returns an explainable 200–1000 score with reason codes and guardrails for high-risk findings. - **Domain enrichment &amp; DNS snapshot:** Surfaces registrar, age, security posture, and priority-ordered MX records when enrichment is enabled.  ### Example Request Body: &#x60;&#x60;&#x60;json {   \&quot;email\&quot;: \&quot;my-email@company.com\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true,   \&quot;enableDomainEnrichment\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate multiple API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
      * @param analyzeEmailRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -223,11 +218,11 @@ public class EmailInsightsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Email validation successful. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or the email is invalid. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call analyzeEmailAsync(AnalyzeEmailRequest analyzeEmailRequest, final ApiCallback<AnalyzeEmail200Response> _callback) throws ApiException {
+    public okhttp3.Call analyzeEmailAsync(@javax.annotation.Nonnull AnalyzeEmailRequest analyzeEmailRequest, final ApiCallback<AnalyzeEmail200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = analyzeEmailValidateBeforeCall(analyzeEmailRequest, _callback);
         Type localVarReturnType = new TypeToken<AnalyzeEmail200Response>(){}.getType();
@@ -245,16 +240,12 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 202 </td><td> Batch job accepted for processing. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
-        <tr><td> 413 </td><td> Payload Too Large. The request exceeds the 3MB size limit. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. A payload over the size limit also returns INVALID_DATA, with a message like \&quot;Payload size (5.33 MB) exceeds maximum allowed (5.00 MB)\&quot;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call batchAnalyzeEmailsCall(BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call batchAnalyzeEmailsCall(@javax.annotation.Nonnull BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -302,7 +293,7 @@ public class EmailInsightsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call batchAnalyzeEmailsValidateBeforeCall(BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call batchAnalyzeEmailsValidateBeforeCall(@javax.annotation.Nonnull BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'batchAnalyzeEmailsRequest' is set
         if (batchAnalyzeEmailsRequest == null) {
             throw new ApiException("Missing the required parameter 'batchAnalyzeEmailsRequest' when calling batchAnalyzeEmails(Async)");
@@ -314,7 +305,7 @@ public class EmailInsightsApi {
 
     /**
      * Batch Analyze Emails
-     * The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 3MB 
+     * The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 5MB for JSON and text bodies. File uploads (multipart) are   limited to about 3.5MB per file. - Requests over the limit are normally rejected with &#x60;400&#x60; and &#x60;errorCode&#x60; &#x60;INVALID_DATA&#x60;.   Very large requests may be rejected earlier with &#x60;413&#x60;. 
      * @param batchAnalyzeEmailsRequest  (required)
      * @return BatchAnalyzeEmails202Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -323,23 +314,19 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 202 </td><td> Batch job accepted for processing. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
-        <tr><td> 413 </td><td> Payload Too Large. The request exceeds the 3MB size limit. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. A payload over the size limit also returns INVALID_DATA, with a message like \&quot;Payload size (5.33 MB) exceeds maximum allowed (5.00 MB)\&quot;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public BatchAnalyzeEmails202Response batchAnalyzeEmails(BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest) throws ApiException {
+    public BatchAnalyzeEmails202Response batchAnalyzeEmails(@javax.annotation.Nonnull BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest) throws ApiException {
         ApiResponse<BatchAnalyzeEmails202Response> localVarResp = batchAnalyzeEmailsWithHttpInfo(batchAnalyzeEmailsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Batch Analyze Emails
-     * The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 3MB 
+     * The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 5MB for JSON and text bodies. File uploads (multipart) are   limited to about 3.5MB per file. - Requests over the limit are normally rejected with &#x60;400&#x60; and &#x60;errorCode&#x60; &#x60;INVALID_DATA&#x60;.   Very large requests may be rejected earlier with &#x60;413&#x60;. 
      * @param batchAnalyzeEmailsRequest  (required)
      * @return ApiResponse&lt;BatchAnalyzeEmails202Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -348,16 +335,12 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 202 </td><td> Batch job accepted for processing. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
-        <tr><td> 413 </td><td> Payload Too Large. The request exceeds the 3MB size limit. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. A payload over the size limit also returns INVALID_DATA, with a message like \&quot;Payload size (5.33 MB) exceeds maximum allowed (5.00 MB)\&quot;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<BatchAnalyzeEmails202Response> batchAnalyzeEmailsWithHttpInfo(BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest) throws ApiException {
+    public ApiResponse<BatchAnalyzeEmails202Response> batchAnalyzeEmailsWithHttpInfo(@javax.annotation.Nonnull BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest) throws ApiException {
         okhttp3.Call localVarCall = batchAnalyzeEmailsValidateBeforeCall(batchAnalyzeEmailsRequest, null);
         Type localVarReturnType = new TypeToken<BatchAnalyzeEmails202Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -365,7 +348,7 @@ public class EmailInsightsApi {
 
     /**
      * Batch Analyze Emails (asynchronously)
-     * The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 3MB 
+     * The **Batch Analyze Emails** endpoint enables processing of large volumes of email addresses asynchronously. This endpoint accepts various input formats and returns a job ID for tracking the analysis progress.  ### Features: - **Asynchronous Processing**: Submit large lists of emails for background processing. - **Multiple Input Formats**: Submit data as JSON arrays, tabular CSV/TSV/XLSX uploads, or line-separated text. - **Job Tracking**: Monitor processing status using the returned job ID.  ### Example JSON Request: &#x60;&#x60;&#x60;json {   \&quot;emails\&quot;: [     \&quot;first-email@domain.com\&quot;,     \&quot;second-email@domain.com\&quot;   ],   \&quot;name\&quot;: \&quot;my list of emails\&quot;,   \&quot;enableAI\&quot;: true,   \&quot;enableAutoCorrection\&quot;: true } &#x60;&#x60;&#x60;  ### Authentication &amp; Security - **API Key:** Access requires an API key in the request headers. - **ACL Rules:** Optional IP-based access restrictions for enhanced security. - **No Query Parameters:** All data is transmitted securely through headers or request body.  ### Payload Limits - Maximum payload size: 5MB for JSON and text bodies. File uploads (multipart) are   limited to about 3.5MB per file. - Requests over the limit are normally rejected with &#x60;400&#x60; and &#x60;errorCode&#x60; &#x60;INVALID_DATA&#x60;.   Very large requests may be rejected earlier with &#x60;413&#x60;. 
      * @param batchAnalyzeEmailsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -375,16 +358,12 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 202 </td><td> Batch job accepted for processing. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
-        <tr><td> 413 </td><td> Payload Too Large. The request exceeds the 3MB size limit. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request. Either the request is improperly formatted, or contains invalid data. A payload over the size limit also returns INVALID_DATA, with a message like \&quot;Payload size (5.33 MB) exceeds maximum allowed (5.00 MB)\&quot;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call batchAnalyzeEmailsAsync(BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest, final ApiCallback<BatchAnalyzeEmails202Response> _callback) throws ApiException {
+    public okhttp3.Call batchAnalyzeEmailsAsync(@javax.annotation.Nonnull BatchAnalyzeEmailsRequest batchAnalyzeEmailsRequest, final ApiCallback<BatchAnalyzeEmails202Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = batchAnalyzeEmailsValidateBeforeCall(batchAnalyzeEmailsRequest, _callback);
         Type localVarReturnType = new TypeToken<BatchAnalyzeEmails202Response>(){}.getType();
@@ -409,7 +388,7 @@ public class EmailInsightsApi {
         <tr><td> 409 </td><td> Conflict. Job not ready for export. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createEmailBatchExportCall(String jobId, ExportRequest exportRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createEmailBatchExportCall(@javax.annotation.Nonnull String jobId, @javax.annotation.Nullable ExportRequest exportRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -456,7 +435,7 @@ public class EmailInsightsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createEmailBatchExportValidateBeforeCall(String jobId, ExportRequest exportRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createEmailBatchExportValidateBeforeCall(@javax.annotation.Nonnull String jobId, @javax.annotation.Nullable ExportRequest exportRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'jobId' is set
         if (jobId == null) {
             throw new ApiException("Missing the required parameter 'jobId' when calling createEmailBatchExport(Async)");
@@ -484,7 +463,7 @@ public class EmailInsightsApi {
         <tr><td> 409 </td><td> Conflict. Job not ready for export. </td><td>  -  </td></tr>
      </table>
      */
-    public ExportCreatedResponse createEmailBatchExport(String jobId, ExportRequest exportRequest) throws ApiException {
+    public ExportCreatedResponse createEmailBatchExport(@javax.annotation.Nonnull String jobId, @javax.annotation.Nullable ExportRequest exportRequest) throws ApiException {
         ApiResponse<ExportCreatedResponse> localVarResp = createEmailBatchExportWithHttpInfo(jobId, exportRequest);
         return localVarResp.getData();
     }
@@ -507,7 +486,7 @@ public class EmailInsightsApi {
         <tr><td> 409 </td><td> Conflict. Job not ready for export. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ExportCreatedResponse> createEmailBatchExportWithHttpInfo(String jobId, ExportRequest exportRequest) throws ApiException {
+    public ApiResponse<ExportCreatedResponse> createEmailBatchExportWithHttpInfo(@javax.annotation.Nonnull String jobId, @javax.annotation.Nullable ExportRequest exportRequest) throws ApiException {
         okhttp3.Call localVarCall = createEmailBatchExportValidateBeforeCall(jobId, exportRequest, null);
         Type localVarReturnType = new TypeToken<ExportCreatedResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -532,7 +511,7 @@ public class EmailInsightsApi {
         <tr><td> 409 </td><td> Conflict. Job not ready for export. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createEmailBatchExportAsync(String jobId, ExportRequest exportRequest, final ApiCallback<ExportCreatedResponse> _callback) throws ApiException {
+    public okhttp3.Call createEmailBatchExportAsync(@javax.annotation.Nonnull String jobId, @javax.annotation.Nullable ExportRequest exportRequest, final ApiCallback<ExportCreatedResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createEmailBatchExportValidateBeforeCall(jobId, exportRequest, _callback);
         Type localVarReturnType = new TypeToken<ExportCreatedResponse>(){}.getType();
@@ -556,7 +535,7 @@ public class EmailInsightsApi {
         <tr><td> 404 </td><td> Job or export not found. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getEmailBatchExportStatusCall(String jobId, String exportId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getEmailBatchExportStatusCall(@javax.annotation.Nonnull String jobId, @javax.annotation.Nonnull String exportId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -603,7 +582,7 @@ public class EmailInsightsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getEmailBatchExportStatusValidateBeforeCall(String jobId, String exportId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getEmailBatchExportStatusValidateBeforeCall(@javax.annotation.Nonnull String jobId, @javax.annotation.Nonnull String exportId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'jobId' is set
         if (jobId == null) {
             throw new ApiException("Missing the required parameter 'jobId' when calling getEmailBatchExportStatus(Async)");
@@ -635,7 +614,7 @@ public class EmailInsightsApi {
         <tr><td> 404 </td><td> Job or export not found. </td><td>  -  </td></tr>
      </table>
      */
-    public ExportStatusResponse getEmailBatchExportStatus(String jobId, String exportId) throws ApiException {
+    public ExportStatusResponse getEmailBatchExportStatus(@javax.annotation.Nonnull String jobId, @javax.annotation.Nonnull String exportId) throws ApiException {
         ApiResponse<ExportStatusResponse> localVarResp = getEmailBatchExportStatusWithHttpInfo(jobId, exportId);
         return localVarResp.getData();
     }
@@ -657,7 +636,7 @@ public class EmailInsightsApi {
         <tr><td> 404 </td><td> Job or export not found. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ExportStatusResponse> getEmailBatchExportStatusWithHttpInfo(String jobId, String exportId) throws ApiException {
+    public ApiResponse<ExportStatusResponse> getEmailBatchExportStatusWithHttpInfo(@javax.annotation.Nonnull String jobId, @javax.annotation.Nonnull String exportId) throws ApiException {
         okhttp3.Call localVarCall = getEmailBatchExportStatusValidateBeforeCall(jobId, exportId, null);
         Type localVarReturnType = new TypeToken<ExportStatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -681,7 +660,7 @@ public class EmailInsightsApi {
         <tr><td> 404 </td><td> Job or export not found. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getEmailBatchExportStatusAsync(String jobId, String exportId, final ApiCallback<ExportStatusResponse> _callback) throws ApiException {
+    public okhttp3.Call getEmailBatchExportStatusAsync(@javax.annotation.Nonnull String jobId, @javax.annotation.Nonnull String exportId, final ApiCallback<ExportStatusResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getEmailBatchExportStatusValidateBeforeCall(jobId, exportId, _callback);
         Type localVarReturnType = new TypeToken<ExportStatusResponse>(){}.getType();
@@ -699,15 +678,12 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successfully retrieved batch job status. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Job not found. The specified jobId doesn&#39;t exist or has expired. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getEmailBatchStatusCall(String jobId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getEmailBatchStatusCall(@javax.annotation.Nonnull String jobId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -753,7 +729,7 @@ public class EmailInsightsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getEmailBatchStatusValidateBeforeCall(String jobId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getEmailBatchStatusValidateBeforeCall(@javax.annotation.Nonnull String jobId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'jobId' is set
         if (jobId == null) {
             throw new ApiException("Missing the required parameter 'jobId' when calling getEmailBatchStatus(Async)");
@@ -774,15 +750,12 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successfully retrieved batch job status. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Job not found. The specified jobId doesn&#39;t exist or has expired. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public GetEmailBatchStatus200Response getEmailBatchStatus(String jobId) throws ApiException {
+    public GetEmailBatchStatus200Response getEmailBatchStatus(@javax.annotation.Nonnull String jobId) throws ApiException {
         ApiResponse<GetEmailBatchStatus200Response> localVarResp = getEmailBatchStatusWithHttpInfo(jobId);
         return localVarResp.getData();
     }
@@ -798,15 +771,12 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successfully retrieved batch job status. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Job not found. The specified jobId doesn&#39;t exist or has expired. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<GetEmailBatchStatus200Response> getEmailBatchStatusWithHttpInfo(String jobId) throws ApiException {
+    public ApiResponse<GetEmailBatchStatus200Response> getEmailBatchStatusWithHttpInfo(@javax.annotation.Nonnull String jobId) throws ApiException {
         okhttp3.Call localVarCall = getEmailBatchStatusValidateBeforeCall(jobId, null);
         Type localVarReturnType = new TypeToken<GetEmailBatchStatus200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -824,15 +794,12 @@ public class EmailInsightsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successfully retrieved batch job status. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Unauthorized. Invalid or missing authentication token. </td><td>  -  </td></tr>
-        <tr><td> 402 </td><td> Plan limitations or quota exceeded. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden. Authorization errors from the API. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. Authorization, plan, quota, or rate-limit errors. Inspect &#x60;errorCode&#x60; to distinguish the cause. Rate-limit denials use &#x60;TOO_MANY_REQUESTS&#x60;. A &#x60;Retry-After&#x60; header is not returned. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Job not found. The specified jobId doesn&#39;t exist or has expired. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Too Many Requests. Rate limit exceeded. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getEmailBatchStatusAsync(String jobId, final ApiCallback<GetEmailBatchStatus200Response> _callback) throws ApiException {
+    public okhttp3.Call getEmailBatchStatusAsync(@javax.annotation.Nonnull String jobId, final ApiCallback<GetEmailBatchStatus200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getEmailBatchStatusValidateBeforeCall(jobId, _callback);
         Type localVarReturnType = new TypeToken<GetEmailBatchStatus200Response>(){}.getType();

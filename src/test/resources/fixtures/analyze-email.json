@@ -1,0 +1,59 @@
+{
+  "emailAddress": "some-email@domain.com",
+  "emailProvider": "google",
+  "emailType": "free",
+  "isDeliverable": "yes",
+  "isCatchAll": false,
+  "isMailboxFull": true,
+  "isReachable": true,
+  "isFormatValid": true,
+  "emailCorrection": "some-email@domain.com",
+  "emailAutoCorrectedFrom": "some-email@domian.com",
+  "addressSignals": {
+    "tagDetected": true,
+    "tagValue": "campaign-123",
+    "normalizedAddress": "noreply@company.com",
+    "isRoleAddress": true,
+    "roleType": "support",
+    "isNoReply": true,
+    "noReplyPattern": "noreply"
+  },
+  "emailDNS": {
+    "mx": [
+      "0 mx1.example.com",
+      "10 mx2.example.com"
+    ],
+    "spfValid": true,
+    "dkimConfigured": true,
+    "dmarcValid": false,
+    "mxRelay": "mx1.example.com",
+    "mxRelayCategory": "google"
+  },
+  "riskReport": {
+    "score": 850,
+    "level": "highest",
+    "baseAnalysis": [
+      "instant-bounce",
+      "mailbox-full",
+      "spoofing-risk",
+      "noreply-detected",
+      "new-domain"
+    ]
+  },
+  "domain": {
+    "name": "company.com",
+    "enrichmentAvailable": true,
+    "creationDate": "2014-05-12T00:00:00Z",
+    "expirationDate": "2026-05-11T23:59:59Z",
+    "updatedDate": "2024-11-01T08:30:00Z",
+    "ageYears": 11,
+    "registrar": "Namecheap, Inc.",
+    "isBlockListed": false,
+    "mtaStsStatus": "present",
+    "bimiStatus": "present-no-vmc",
+    "hasVMC": false,
+    "aRecordValid": true,
+    "aRecordReverseHost": "reverse.company.com",
+    "sslValid": true
+  }
+}

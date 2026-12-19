@@ -1,18 +1,21 @@
 /*
  * Opportify Insights API
- * ## Overview  The **Opportify Insights API** provides access to a powerful and up-to-date platform. With advanced data warehousing and AI-driven capabilities, this API is designed to empower your business to make informed, data-driven decisions and effectively assess potential risks.  ### Base URL Use the following base URL for all API requests:  ```plaintext https://api.opportify.ai/insights/v1/<service>/<endpoint> ```  ### Features - [**Email Insights:**](/docs/api/api-reference/email-insights)   - Validate email syntax.   - Identify email types (free, disposable, private or unknown).   - Real time verifications:     - Reachable: Confirms if the email domain has valid MX DNS records using DNS lookup.     - Deliverable: Simulates an SMTP handshake to check if the email address exists and is deliverable.     - Catch-All: Detects if the domain accepts all emails (catch-all configuration).   - Intelligent Error Correction: Automatically corrects well-known misspelled email addresses.   - Risk Report: Provides an AI-driven normalized score (200-1000) to evaluate email risk, using predefined thresholds.      [Access Documentation >>](/docs/api/api-reference/email-insights)  - [**IP Insights:**](/docs/api/api-reference/ip-insights)   - Connection types: Detects connection types such as `wired`, `mobile`, `enterprise`, `satellite`, `VPN`, `cloud-provider`, `open-proxy`, or `Tor`.   - Geo location: Delivers detailed insights such as country, city, timezone, language preferences, and additional location-based information to enhance regional understanding.   - WHOIS: Provides main details including RIR, ASN, organization, and abuse/admin/technical contacts.   - Trusted Provider Recognition: Identifies if the IP is part of a known trusted provider (e.g., ZTNA - Zero Trust Network Access).   - Blocklist Reports: Retrieves up-to-date blocklist statuses, active reports, and the latest detections.   - Risk Report: Delivers an AI-driven normalized score (200-1000) to evaluate IP risk, supported by predefined thresholds.    [Access Documentation >>](/docs/api/api-reference/ip-insights)  ### Authentication & Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
+ * ## Overview  The **Opportify Insights API** provides access to a powerful and up-to-date platform. With advanced data warehousing and risk-intelligence capabilities, this API is designed to empower your business to make informed, data-driven decisions and effectively assess potential risks.  ### Base URL Use the following base URL for all API requests:  ```plaintext https://api.opportify.ai/insights/v1/<service>/<endpoint> ```  ### Features - [**Email Insights:**](/docs/api-reference/analyze-email)   - Validate email syntax.   - Identify email types (free, disposable, private or unknown).   - Real time verifications:     - Reachable: Confirms if the email domain has valid MX DNS records using DNS lookup.     - Deliverable: Simulates an SMTP handshake to check if the email address exists and is deliverable.     - Catch-All: Detects if the domain accepts all emails (catch-all configuration).   - Intelligent Error Correction: Automatically corrects well-known misspelled email addresses.   - Risk Report: Provides an explainable risk score (200-1000) to evaluate email risk, using predefined thresholds.      [Access Documentation >>](/docs/api-reference/analyze-email)  - [**IP Insights:**](/docs/api-reference/analyze-ip)   - Connection types: Detects connection types such as `wired`, `mobile`, `enterprise`, `satellite`, `vpn`, `cloud-provider`, `open-proxy`, or `tor`.   - Geo location: Delivers detailed insights such as country, city, timezone, language preferences, and additional location-based information to enhance regional understanding.   - WHOIS: Provides main details including RIR, ASN, organization, and abuse/admin/technical contacts.   - Trusted Provider Recognition: Identifies if the IP is part of a known trusted provider (e.g., ZTNA - Zero Trust Network Access).   - Blocklist Reports: Retrieves up-to-date blocklist statuses, active reports, and the latest detections.   - Risk Report: Delivers a risk score (200-1000) to evaluate IP risk, supported by predefined thresholds.    [Access Documentation >>](/docs/api-reference/analyze-ip)  ### Authentication & Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate multiple API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
  *
- * NOTE: This class is auto generated by OpenAPI Generator (https://www.opportify.ai).
- * https://www.opportify.ai
+ * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+ * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+
 
 package ai.opportify.client.model;
 
 import java.util.Objects;
+import ai.opportify.client.model.CreateEmailBatchExport400ResponseOneOf;
+import ai.opportify.client.model.CreateEmailBatchExport400ResponseOneOf1;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -20,7 +23,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import ai.opportify.client.model.CreateEmailBatchExport400ResponseOneOf;
+
+
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -55,7 +59,7 @@ import com.google.gson.JsonParseException;
 
 import ai.opportify.client.JSON;
 
-@javax.annotation.Generated(value = "ai.opportify.codegen.languages.JavaClientCodegen", date = "2026-01-31T14:35:15.553092-08:00[America/Los_Angeles]", comments = "Generator version: 7.12.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CreateEmailBatchExport400Response extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(CreateEmailBatchExport400Response.class.getName());
 
@@ -68,6 +72,7 @@ public class CreateEmailBatchExport400Response extends AbstractOpenApiSchema {
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
             final TypeAdapter<CreateEmailBatchExport400ResponseOneOf> adapterCreateEmailBatchExport400ResponseOneOf = gson.getDelegateAdapter(this, TypeToken.get(CreateEmailBatchExport400ResponseOneOf.class));
+            final TypeAdapter<CreateEmailBatchExport400ResponseOneOf1> adapterCreateEmailBatchExport400ResponseOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(CreateEmailBatchExport400ResponseOneOf1.class));
 
             return (TypeAdapter<T>) new TypeAdapter<CreateEmailBatchExport400Response>() {
                 @Override
@@ -83,7 +88,13 @@ public class CreateEmailBatchExport400Response extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: CreateEmailBatchExport400ResponseOneOf");
+                    // check if the actual instance is of the type `CreateEmailBatchExport400ResponseOneOf1`
+                    if (value.getActualInstance() instanceof CreateEmailBatchExport400ResponseOneOf1) {
+                        JsonElement element = adapterCreateEmailBatchExport400ResponseOneOf1.toJsonTree((CreateEmailBatchExport400ResponseOneOf1)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: CreateEmailBatchExport400ResponseOneOf, CreateEmailBatchExport400ResponseOneOf1");
                 }
 
                 @Override
@@ -104,8 +115,20 @@ public class CreateEmailBatchExport400Response extends AbstractOpenApiSchema {
                         log.log(Level.FINER, "Input data matches schema 'CreateEmailBatchExport400ResponseOneOf'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format("Deserialization for CreateEmailBatchExport400ResponseOneOf failed with `%s`.", e.getMessage()));
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CreateEmailBatchExport400ResponseOneOf failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'CreateEmailBatchExport400ResponseOneOf'", e);
+                    }
+                    // deserialize CreateEmailBatchExport400ResponseOneOf1
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CreateEmailBatchExport400ResponseOneOf1.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCreateEmailBatchExport400ResponseOneOf1;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CreateEmailBatchExport400ResponseOneOf1'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CreateEmailBatchExport400ResponseOneOf1 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CreateEmailBatchExport400ResponseOneOf1'", e);
                     }
 
                     if (match == 1) {
@@ -114,7 +137,7 @@ public class CreateEmailBatchExport400Response extends AbstractOpenApiSchema {
                         return ret;
                     }
 
-                    throw new IOException(String.format("Failed deserialization for CreateEmailBatchExport400Response: %d classes match result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", match, errorMessages, jsonElement.toString()));
+                    throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for CreateEmailBatchExport400Response: %d classes match result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", match, errorMessages, jsonElement.toString()));
                 }
             }.nullSafe();
         }
@@ -134,11 +157,70 @@ public class CreateEmailBatchExport400Response extends AbstractOpenApiSchema {
 
     static {
         schemas.put("CreateEmailBatchExport400ResponseOneOf", CreateEmailBatchExport400ResponseOneOf.class);
-}
+        schemas.put("CreateEmailBatchExport400ResponseOneOf1", CreateEmailBatchExport400ResponseOneOf1.class);
+    }
 
     @Override
     public Map<String, Class<?>> getSchemas() {
         return CreateEmailBatchExport400Response.schemas;
+    }
+
+    /**
+     * Set the instance that matches the oneOf child schema, check
+     * the instance parameter is valid against the oneOf child schemas:
+     * CreateEmailBatchExport400ResponseOneOf, CreateEmailBatchExport400ResponseOneOf1
+     *
+     * It could be an instance of the 'oneOf' schemas.
+     */
+    @Override
+    public void setActualInstance(Object instance) {
+        if (instance instanceof CreateEmailBatchExport400ResponseOneOf) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CreateEmailBatchExport400ResponseOneOf1) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be CreateEmailBatchExport400ResponseOneOf, CreateEmailBatchExport400ResponseOneOf1");
+    }
+
+    /**
+     * Get the actual instance, which can be the following:
+     * CreateEmailBatchExport400ResponseOneOf, CreateEmailBatchExport400ResponseOneOf1
+     *
+     * @return The actual instance (CreateEmailBatchExport400ResponseOneOf, CreateEmailBatchExport400ResponseOneOf1)
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public Object getActualInstance() {
+        return super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CreateEmailBatchExport400ResponseOneOf`. If the actual instance is not `CreateEmailBatchExport400ResponseOneOf`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateEmailBatchExport400ResponseOneOf`
+     * @throws ClassCastException if the instance is not `CreateEmailBatchExport400ResponseOneOf`
+     */
+    @SuppressWarnings("unchecked")
+    public CreateEmailBatchExport400ResponseOneOf getCreateEmailBatchExport400ResponseOneOf() throws ClassCastException {
+        return (CreateEmailBatchExport400ResponseOneOf)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CreateEmailBatchExport400ResponseOneOf1`. If the actual instance is not `CreateEmailBatchExport400ResponseOneOf1`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateEmailBatchExport400ResponseOneOf1`
+     * @throws ClassCastException if the instance is not `CreateEmailBatchExport400ResponseOneOf1`
+     */
+    @SuppressWarnings("unchecked")
+    public CreateEmailBatchExport400ResponseOneOf1 getCreateEmailBatchExport400ResponseOneOf1() throws ClassCastException {
+        return (CreateEmailBatchExport400ResponseOneOf1)super.getActualInstance();
     }
 
     /**
@@ -156,11 +238,19 @@ public class CreateEmailBatchExport400Response extends AbstractOpenApiSchema {
             CreateEmailBatchExport400ResponseOneOf.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format("Deserialization for CreateEmailBatchExport400ResponseOneOf failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CreateEmailBatchExport400ResponseOneOf failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CreateEmailBatchExport400ResponseOneOf1
+        try {
+            CreateEmailBatchExport400ResponseOneOf1.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CreateEmailBatchExport400ResponseOneOf1 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format("The JSON string is invalid for CreateEmailBatchExport400Response with oneOf schemas: CreateEmailBatchExport400ResponseOneOf. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CreateEmailBatchExport400Response with oneOf schemas: CreateEmailBatchExport400ResponseOneOf, CreateEmailBatchExport400ResponseOneOf1. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

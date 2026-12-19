@@ -1,12 +1,12 @@
 /*
  * Opportify Insights API
- * ## Overview  The **Opportify Insights API** provides access to a powerful and up-to-date platform. With advanced data warehousing and AI-driven capabilities, this API is designed to empower your business to make informed, data-driven decisions and effectively assess potential risks.  ### Base URL Use the following base URL for all API requests:  ```plaintext https://api.opportify.ai/insights/v1/<service>/<endpoint> ```  ### Features - [**Email Insights:**](/docs/api/api-reference/email-insights)   - Validate email syntax.   - Identify email types (free, disposable, private or unknown).   - Real time verifications:     - Reachable: Confirms if the email domain has valid MX DNS records using DNS lookup.     - Deliverable: Simulates an SMTP handshake to check if the email address exists and is deliverable.     - Catch-All: Detects if the domain accepts all emails (catch-all configuration).   - Intelligent Error Correction: Automatically corrects well-known misspelled email addresses.   - Risk Report: Provides an AI-driven normalized score (200-1000) to evaluate email risk, using predefined thresholds.      [Access Documentation >>](/docs/api/api-reference/email-insights)  - [**IP Insights:**](/docs/api/api-reference/ip-insights)   - Connection types: Detects connection types such as `wired`, `mobile`, `enterprise`, `satellite`, `VPN`, `cloud-provider`, `open-proxy`, or `Tor`.   - Geo location: Delivers detailed insights such as country, city, timezone, language preferences, and additional location-based information to enhance regional understanding.   - WHOIS: Provides main details including RIR, ASN, organization, and abuse/admin/technical contacts.   - Trusted Provider Recognition: Identifies if the IP is part of a known trusted provider (e.g., ZTNA - Zero Trust Network Access).   - Blocklist Reports: Retrieves up-to-date blocklist statuses, active reports, and the latest detections.   - Risk Report: Delivers an AI-driven normalized score (200-1000) to evaluate IP risk, supported by predefined thresholds.    [Access Documentation >>](/docs/api/api-reference/ip-insights)  ### Authentication & Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate unlimited API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
+ * ## Overview  The **Opportify Insights API** provides access to a powerful and up-to-date platform. With advanced data warehousing and risk-intelligence capabilities, this API is designed to empower your business to make informed, data-driven decisions and effectively assess potential risks.  ### Base URL Use the following base URL for all API requests:  ```plaintext https://api.opportify.ai/insights/v1/<service>/<endpoint> ```  ### Features - [**Email Insights:**](/docs/api-reference/analyze-email)   - Validate email syntax.   - Identify email types (free, disposable, private or unknown).   - Real time verifications:     - Reachable: Confirms if the email domain has valid MX DNS records using DNS lookup.     - Deliverable: Simulates an SMTP handshake to check if the email address exists and is deliverable.     - Catch-All: Detects if the domain accepts all emails (catch-all configuration).   - Intelligent Error Correction: Automatically corrects well-known misspelled email addresses.   - Risk Report: Provides an explainable risk score (200-1000) to evaluate email risk, using predefined thresholds.      [Access Documentation >>](/docs/api-reference/analyze-email)  - [**IP Insights:**](/docs/api-reference/analyze-ip)   - Connection types: Detects connection types such as `wired`, `mobile`, `enterprise`, `satellite`, `vpn`, `cloud-provider`, `open-proxy`, or `tor`.   - Geo location: Delivers detailed insights such as country, city, timezone, language preferences, and additional location-based information to enhance regional understanding.   - WHOIS: Provides main details including RIR, ASN, organization, and abuse/admin/technical contacts.   - Trusted Provider Recognition: Identifies if the IP is part of a known trusted provider (e.g., ZTNA - Zero Trust Network Access).   - Blocklist Reports: Retrieves up-to-date blocklist statuses, active reports, and the latest detections.   - Risk Report: Delivers a risk score (200-1000) to evaluate IP risk, supported by predefined thresholds.    [Access Documentation >>](/docs/api-reference/analyze-ip)  ### Authentication & Security - **API Key:** Access to the API requires an API key, which must be included in the request headers. Businesses can generate multiple API keys directly from their account, offering flexibility and ease of use.  - **ACL Rules:** Enhance security with Access Control Lists (ACL), allowing you to restrict API access from specific IP addresses or ranges. This feature provides an additional layer of protection by ensuring only authorized IPs can interact with the API. - **No Query Parameters:** As a precautionary measure, our API avoids the use of query parameters for all operations, including authentication and handling Personally Identifiable Information (PII). This approach minimizes security risks by preventing sensitive data from being exposed in access logs, browser history, cached URLs, debugging tools, or inadvertently shared URLs. All sensitive information is securely transmitted through headers or the request body. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
  *
- * NOTE: This class is auto generated by OpenAPI Generator (https://www.opportify.ai).
- * https://www.opportify.ai
+ * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+ * https://openapi-generator.tech
  * Do not edit the class manually.
  */
 
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -48,9 +49,9 @@ import java.util.Set;
 import ai.opportify.client.JSON;
 
 /**
- * ### Risk Level Determination This documentation outlines how the risk level is determined based on a &#x60;normalizedScore&#x60; generated by a **multivariate linear regression model**. The risk level provides a static representation of thresholds to classify the severity of risk for an entity.  #### How the Score is Generated  The risk score (&#x60;normalizedScore&#x60;) is computed using a **multivariate linear regression model**, a machine learning approach that evaluates multiple input features to predict the risk score.  ##### Key Features of the Model: 1. **Dynamic Scoring:** The model assigns weights to various risk factors, dynamically updating them based on training with new data. 2. **Constant Training:** The model is continuously retrained with the latest data to improve accuracy and adapt to evolving risk patterns. 3. **Scalability:** The model supports multiple features and their interactions, deriving a comprehensive and reliable risk score.  The output score is normalized to a range of **200–1000** for easier interpretation and alignment with industry practices.  ---  #### Risk Level Thresholds  The risk level is a static representation of the &#x60;normalizedScore&#x60;, categorized into five distinct levels:  | **Risk Level** | **Score Range**          | **Description**                                                                 | |----------------|--------------------------|---------------------------------------------------------------------------------| | &#x60;highest&#x60;      | &#x60;normalizedScore &gt; 800&#x60; | Represents the most critical level of risk. Immediate attention is required. **Extremely high likelihood of malicious IP activity or fraud.**   | | &#x60;high&#x60;         | &#x60;600 &lt; normalizedScore &lt;&#x3D; 800&#x60; | Indicates a high level of risk. Consider mitigation actions promptly. **Strong likelihood of malicious IP activity or fraud.**          | | &#x60;medium&#x60;       | &#x60;400 &lt; normalizedScore &lt;&#x3D; 600&#x60; | Reflects a moderate level of risk. Monitoring and possible action advised.     | | &#x60;low&#x60;          | &#x60;300 &lt; normalizedScore &lt;&#x3D; 400&#x60; | Denotes a low level of risk. Regular monitoring is sufficient.                 | | &#x60;lowest&#x60;       | &#x60;normalizedScore &lt;&#x3D; 300&#x60; | The lowest level of risk. Risk is considered negligible or minimal.            |  ---  #### Usage  This risk level determination serves as a human-readable representation of the machine learning model&#39;s output. It enables: - **Risk Monitoring:** Identifying entities that require immediate attention. - **Action Prioritization:** Guiding mitigation efforts based on the severity of the risk. - **Decision-Making:** Providing clear thresholds for automated and manual workflows.  ---  #### Key Notes 1. **Dynamic Scoring, Static Levels:**   - While the score is dynamically updated through a multivariate linear regression model, the risk levels remain static to maintain consistency and interpretability.  2. **Customizable Thresholds:**   - The thresholds for the levels are configurable based on organizational needs or domain-specific requirements.  3. **Model Retraining:**    - Regular updates to the model ensure that scores accurately reflect real-world risk trends, improving the reliability of level assignments.  ---  This approach combines the adaptability of multivariate linear regression with the simplicity of static thresholds, offering a robust framework for risk assessment and decision-making.  ---  ### Response Elements 
+ * ### Risk Level Determination This describes how to read the IP risk score (&#x60;score&#x60;) and the corresponding risk level.  #### What the score means  The IP risk score is a value from **200–1000**. Higher values indicate a higher risk of malicious or fraudulent use of the IP address. The risk level is a fixed, human-readable label for that score. Geolocation (country, region, city) is returned as context only; it does not determine the score.  #### Risk Level Thresholds  The risk level is a static representation of the score, categorized into five distinct levels:  | **Risk Level** | **Score Range**          | **Description**                                                                 | |----------------|--------------------------|---------------------------------------------------------------------------------| | &#x60;highest&#x60;      | &#x60;normalizedScore &gt; 800&#x60; | Represents the most critical level of risk. Immediate attention is required. **Extremely high likelihood of malicious IP activity or fraud.**   | | &#x60;high&#x60;         | &#x60;600 &lt; normalizedScore &lt;&#x3D; 800&#x60; | Indicates a high level of risk. Consider mitigation actions promptly. **Strong likelihood of malicious IP activity or fraud.**          | | &#x60;medium&#x60;       | &#x60;400 &lt; normalizedScore &lt;&#x3D; 600&#x60; | Reflects a moderate level of risk. Monitoring and possible action advised.     | | &#x60;low&#x60;          | &#x60;300 &lt; normalizedScore &lt;&#x3D; 400&#x60; | Denotes a low level of risk. Regular monitoring is sufficient.                 | | &#x60;lowest&#x60;       | &#x60;normalizedScore &lt;&#x3D; 300&#x60; | The lowest level of risk. Risk is considered negligible or minimal.            |  #### Usage  Use the score and level to decide how much scrutiny to apply, and read the accompanying signals (such as &#x60;baseAnalysis&#x60;) to understand why the score was assigned. This supports: - **Risk Monitoring:** Identifying addresses that require immediate attention. - **Action Prioritization:** Guiding mitigation efforts based on the severity of the risk. - **Decision-Making:** Providing clear thresholds for automated and manual workflows.  #### Key Notes 1. **Fixed Thresholds:**   - The level thresholds are fixed and cannot be changed through the API. To use different cut-offs, map &#x60;score&#x60; to your own internal levels.  ### Response Elements 
  */
-@javax.annotation.Generated(value = "ai.opportify.codegen.languages.JavaClientCodegen", date = "2026-01-31T14:35:15.553092-08:00[America/Los_Angeles]", comments = "Generator version: 7.12.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class RiskReportIp {
   public static final String SERIALIZED_NAME_SCORE = "score";
   @SerializedName(SERIALIZED_NAME_SCORE)
@@ -65,7 +66,7 @@ public class RiskReportIp {
   public static final String SERIALIZED_NAME_BASE_ANALYSIS = "baseAnalysis";
   @SerializedName(SERIALIZED_NAME_BASE_ANALYSIS)
   @javax.annotation.Nullable
-  private List<String> baseAnalysis = new ArrayList<>();
+  private List<String> baseAnalysis;
 
   public RiskReportIp() {
   }
@@ -76,7 +77,7 @@ public class RiskReportIp {
   }
 
   /**
-   * Risk score normalized to a range of 200–1000.
+   * Risk score on a 200–1000 scale. Higher values indicate higher risk.
    * @return score
    */
   @javax.annotation.Nullable
@@ -95,7 +96,7 @@ public class RiskReportIp {
   }
 
   /**
-   * Static representation of the risk level.
+   * Human-readable risk level for the score.
    * @return level
    */
   @javax.annotation.Nullable
@@ -122,7 +123,7 @@ public class RiskReportIp {
   }
 
   /**
-   * Provide the breakdown of the highest-weight risk factors used in the analysis. Additional lower-weight signals may exist outside this array.
+   * The main signals that explain the score. Additional signals may exist outside this array.
    * @return baseAnalysis
    */
   @javax.annotation.Nullable
@@ -134,6 +135,50 @@ public class RiskReportIp {
     this.baseAnalysis = baseAnalysis;
   }
 
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  private Map<String, Object> additionalProperties;
+
+  /**
+   * Set the additional (undeclared) property with the specified name and value.
+   * If the property does not already exist, create it otherwise replace it.
+   *
+   * @param key name of the property
+   * @param value value of the property
+   * @return the RiskReportIp instance itself
+   */
+  public RiskReportIp putAdditionalProperty(String key, Object value) {
+    if (this.additionalProperties == null) {
+        this.additionalProperties = new HashMap<String, Object>();
+    }
+    this.additionalProperties.put(key, value);
+    return this;
+  }
+
+  /**
+   * Return the additional (undeclared) property.
+   *
+   * @return a map of objects
+   */
+  public Map<String, Object> getAdditionalProperties() {
+    return additionalProperties;
+  }
+
+  /**
+   * Return the additional (undeclared) property with the specified name.
+   *
+   * @param key name of the property
+   * @return an object
+   */
+  public Object getAdditionalProperty(String key) {
+    if (this.additionalProperties == null) {
+        return null;
+    }
+    return this.additionalProperties.get(key);
+  }
 
 
   @Override
@@ -147,12 +192,13 @@ public class RiskReportIp {
     RiskReportIp riskReportIp = (RiskReportIp) o;
     return Objects.equals(this.score, riskReportIp.score) &&
         Objects.equals(this.level, riskReportIp.level) &&
-        Objects.equals(this.baseAnalysis, riskReportIp.baseAnalysis);
+        Objects.equals(this.baseAnalysis, riskReportIp.baseAnalysis)&&
+        Objects.equals(this.additionalProperties, riskReportIp.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(score, level, baseAnalysis);
+    return Objects.hash(score, level, baseAnalysis, additionalProperties);
   }
 
   @Override
@@ -162,6 +208,7 @@ public class RiskReportIp {
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
     sb.append("    level: ").append(toIndentedString(level)).append("\n");
     sb.append("    baseAnalysis: ").append(toIndentedString(baseAnalysis)).append("\n");
+    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -171,10 +218,7 @@ public class RiskReportIp {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -183,13 +227,10 @@ public class RiskReportIp {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("score");
-    openapiFields.add("level");
-    openapiFields.add("baseAnalysis");
+    openapiFields = new HashSet<String>(Arrays.asList("score", "level", "baseAnalysis"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -201,24 +242,16 @@ public class RiskReportIp {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!RiskReportIp.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in RiskReportIp is not found in the empty JSON string", RiskReportIp.openapiRequiredFields.toString()));
-        }
-      }
-
-      Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!RiskReportIp.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `RiskReportIp` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in RiskReportIp is not found in the empty JSON string", RiskReportIp.openapiRequiredFields.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("level") != null && !jsonObj.get("level").isJsonNull()) && !jsonObj.get("level").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `level` to be a primitive type in the JSON string but got `%s`", jsonObj.get("level").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `level` to be a primitive type in the JSON string but got `%s`", jsonObj.get("level").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("baseAnalysis") != null && !jsonObj.get("baseAnalysis").isJsonNull() && !jsonObj.get("baseAnalysis").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `baseAnalysis` to be an array in the JSON string but got `%s`", jsonObj.get("baseAnalysis").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `baseAnalysis` to be an array in the JSON string but got `%s`", jsonObj.get("baseAnalysis").toString()));
       }
   }
 
@@ -237,6 +270,30 @@ public class RiskReportIp {
            @Override
            public void write(JsonWriter out, RiskReportIp value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             obj.remove("additionalProperties");
+             // serialize additional properties
+             if (value.getAdditionalProperties() != null) {
+               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
+                 if (entry.getValue() instanceof String)
+                   obj.addProperty(entry.getKey(), (String) entry.getValue());
+                 else if (entry.getValue() instanceof Number)
+                   obj.addProperty(entry.getKey(), (Number) entry.getValue());
+                 else if (entry.getValue() instanceof Boolean)
+                   obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
+                 else if (entry.getValue() instanceof Character)
+                   obj.addProperty(entry.getKey(), (Character) entry.getValue());
+                 else {
+                   JsonElement jsonElement = gson.toJsonTree(entry.getValue());
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
+                     obj.add(entry.getKey(), jsonElement.getAsJsonArray());
+                   } else {
+                     obj.add(entry.getKey(), jsonElement.getAsJsonObject());
+                   }
+                 }
+               }
+             }
              elementAdapter.write(out, obj);
            }
 
@@ -244,7 +301,28 @@ public class RiskReportIp {
            public RiskReportIp read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
-             return thisAdapter.fromJsonTree(jsonElement);
+             JsonObject jsonObj = jsonElement.getAsJsonObject();
+             // store additional fields in the deserialized instance
+             RiskReportIp instance = thisAdapter.fromJsonTree(jsonObj);
+             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
+               if (!openapiFields.contains(entry.getKey())) {
+                 if (entry.getValue().isJsonPrimitive()) { // primitive type
+                   if (entry.getValue().getAsJsonPrimitive().isString())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
+                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
+                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
+                   else
+                     throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
+                 } else if (entry.getValue().isJsonArray()) {
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
+                 } else { // JSON object
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
+                 }
+               }
+             }
+             return instance;
            }
 
        }.nullSafe();
