@@ -79,6 +79,8 @@ public class FraudProtectionTest {
         assertEquals(Integer.valueOf(780), result.getScore());
         assertEquals("high", result.getLevel());
         assertEquals("some-email@domain.com", result.getSources().getEmail().getEmailAddress());
+        assertEquals(
+                Boolean.TRUE, result.getSources().getEmail().getEmailDNS().getMxRelay());
         assertTrue(result.getAdditionalProperties().containsKey("fieldAddedLater"));
 
         RecordedRequest request = server.takeRequest();

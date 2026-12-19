@@ -26,8 +26,8 @@
     "spfValid": true,
     "dkimConfigured": true,
     "dmarcValid": false,
-    "mxRelay": "mx1.example.com",
-    "mxRelayCategory": "google"
+    "mxRelay": true,
+    "mxRelayCategory": "security-gateway"
   },
   "riskReport": {
     "score": 850,

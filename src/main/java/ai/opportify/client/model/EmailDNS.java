@@ -76,7 +76,7 @@ public class EmailDNS {
   public static final String SERIALIZED_NAME_MX_RELAY = "mxRelay";
   @SerializedName(SERIALIZED_NAME_MX_RELAY)
   @javax.annotation.Nonnull
-  private String mxRelay;
+  private Boolean mxRelay;
 
   public static final String SERIALIZED_NAME_MX_RELAY_CATEGORY = "mxRelayCategory";
   @SerializedName(SERIALIZED_NAME_MX_RELAY_CATEGORY)
@@ -170,21 +170,21 @@ public class EmailDNS {
   }
 
 
-  public EmailDNS mxRelay(@javax.annotation.Nonnull String mxRelay) {
+  public EmailDNS mxRelay(@javax.annotation.Nonnull Boolean mxRelay) {
     this.mxRelay = mxRelay;
     return this;
   }
 
   /**
-   * Primary MX relay hostname identified during analysis. Default: empty string. Example: \&quot;mx1.example.com\&quot;. 
+   * Indicates whether the domain&#39;s MX records point to a known mail relay service. The relay type is in &#x60;mxRelayCategory&#x60;. Default: false. Example: true. 
    * @return mxRelay
    */
   @javax.annotation.Nonnull
-  public String getMxRelay() {
+  public Boolean getMxRelay() {
     return mxRelay;
   }
 
-  public void setMxRelay(@javax.annotation.Nonnull String mxRelay) {
+  public void setMxRelay(@javax.annotation.Nonnull Boolean mxRelay) {
     this.mxRelay = mxRelay;
   }
 
@@ -195,7 +195,7 @@ public class EmailDNS {
   }
 
   /**
-   * Categorization of the MX relay (provider slug or classification when available). Default: empty string. Example: \&quot;google\&quot;. 
+   * Category of the mail relay service. Empty string when &#x60;mxRelay&#x60; is false or the category is not known. Allowed values: &#x60;security-gateway&#x60;, &#x60;alias-forwarder&#x60;, &#x60;transactional-relay&#x60;, &#x60;cloud-routing&#x60;, or an empty string. Default: empty string. Example: \&quot;security-gateway\&quot;. 
    * @return mxRelayCategory
    */
   @javax.annotation.Nonnull
@@ -336,9 +336,6 @@ public class EmailDNS {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("mx").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mx` to be an array in the JSON string but got `%s`", jsonObj.get("mx").toString()));
-      }
-      if (!jsonObj.get("mxRelay").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mxRelay` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mxRelay").toString()));
       }
       if (!jsonObj.get("mxRelayCategory").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mxRelayCategory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mxRelayCategory").toString()));
