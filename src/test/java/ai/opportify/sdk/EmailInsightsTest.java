@@ -87,6 +87,8 @@ public class EmailInsightsTest {
 
         assertEquals("some-email@domain.com", result.getEmailAddress());
         assertEquals(Integer.valueOf(850), result.getRiskReport().getScore());
+        assertEquals(Boolean.TRUE, result.getEmailDNS().getMxRelay());
+        assertEquals("security-gateway", result.getEmailDNS().getMxRelayCategory());
         // Fields the SDK does not know yet must not break parsing.
         assertTrue(result.getAdditionalProperties().containsKey("fieldAddedLater"));
 
