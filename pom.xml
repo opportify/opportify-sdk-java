@@ -5,7 +5,7 @@
     <artifactId>opportify-sdk-java</artifactId>
     <packaging>jar</packaging>
     <name>Opportify SDK for Java</name>
-    <version>0.8.0</version>
+    <version>1.0.0</version>
     <url>https://github.com/opportify/opportify-sdk-java</url>
     <description>Official Opportify SDK for Java: Fraud Protection, Email Insights and IP Insights APIs for fraud prevention and security.</description>
     <scm>
